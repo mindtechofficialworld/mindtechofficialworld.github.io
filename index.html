@@ -44,6 +44,34 @@
     p {
       font-size: 1.125rem;
       color: #334155;
+      margin-bottom: 24px;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-item {
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      font-size: 1rem;
+    }
+
+    a {
+      color: #0f172a;
+      text-decoration: underline;
+      font-weight: 500;
+    }
+
+    a:hover,
+    a:focus {
+      outline: 2px solid #0f172a;
+      outline-offset: 2px;
     }
   </style>
 </head>
@@ -51,6 +79,14 @@
   <main>
     <h1>Mind Tech Official World</h1>
     <p>Mind Tech Official World — बिना किसी अतिरिक्त टूल्स या जटिलता के एक साफ़ और सरल पेज।</p>
+    <nav aria-label="Social और Telegram लिंक" class="links">
+      <div class="link-item">
+        Social Media (GitHub): <a href="https://github.com/mindtechofficialworld" target="_blank" rel="noopener noreferrer">Mind Tech Official World</a>
+      </div>
+      <div class="link-item">
+        Telegram Channel: <span>Mind Tech Official World</span>
+      </div>
+    </nav>
   </main>
 </body>
 </html>
