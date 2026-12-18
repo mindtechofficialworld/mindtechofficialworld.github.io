@@ -14,7 +14,6 @@
       --muted: #cbd5e1;
       --accent: #38bdf8;
       --accent-2: #818cf8;
-      --warn: #fbbf24;
       --warn-bg: rgba(251, 191, 36, 0.12);
       --warn-border: rgba(251, 191, 36, 0.45);
       --radius: 18px;
@@ -289,7 +288,6 @@
     }
 
     .form-frame-wrap {
-      margin-top: 16px;
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid var(--card-border);
@@ -301,6 +299,13 @@
       width: 100%;
       min-height: 920px;
       border: 0;
+    }
+
+    .expired-box {
+      padding: 28px;
+      text-align: center;
+      color: #fde68a;
+      font-weight: 700;
     }
 
     footer {
@@ -316,13 +321,6 @@
       gap: 14px;
       font-size: 0.95rem;
     }
-
-    footer a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
-    }
-    footer a:hover { text-decoration: underline; }
 
     @media (max-width: 640px) {
       .hero { padding: 26px 18px; }
@@ -353,15 +351,16 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="meta-pills">
         <span class="pill" id="pill-date">27 दिसंबर • दोपहर 1:00 से 3:00 बजे तक</span>
-        <span class="pill" id="pill-seats">सीटें: कम से कम 10, ज़्यादा से ज़्यादा 50</span>
+        <span class="pill" id="pill-deadline">रजिस्ट्रेशन की अंतिम तिथि: 26 दिसंबर</span>
+        <span class="pill" id="pill-seats">सीटें: कम से कम 10, अधिकतम 50</span>
         <span class="pill" id="pill-lang">भाषा: हिंदी (भारत, नेपाल, पाकिस्तान)</span>
       </div>
       <h1 id="hero-title">Free AI Master Class</h1>
       <p class="hero-lead" id="hero-lead"></p>
       <div class="cta-row">
         <a class="btn-primary" href="#register" id="btn-register">Register</a>
-        <a class="btn-whatsapp" href="https://wa.me/9779816622126" target="_blank" rel="noopener noreferrer" id="btn-whatsapp">WhatsApp: +977 9816622126</a>
-        <a class="btn-secondary" href="https://www.youtube.com/results?search_query=Mind+Tech+Official+World" target="_blank" rel="noopener noreferrer" id="btn-youtube">YouTube: Mind Tech Official World</a>
+        <a class="btn-whatsapp" href="https://wa.me/9779816622126" target="_blank" rel="noopener noreferrer" id="btn-whatsapp">Contact</a>
+        <a class="btn-secondary" href="https://www.youtube.com/@MindTechOfficialWorld" target="_blank" rel="noopener noreferrer" id="btn-youtube">YouTube</a>
       </div>
 
       <div class="strict-box" role="region" aria-labelledby="strict-title">
@@ -415,11 +414,7 @@
         <p id="register-sub"></p>
       </div>
       <div class="register-panel">
-        <div class="cta-row">
-          <a class="btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfOLrFd_El0UKC7is-2DHd6K4yd9UEUO-vwlwGxtU9Yvg0utw/viewform?usp=sharing&ouid=105602158284970678817" target="_blank" rel="noopener noreferrer" id="btn-form-tab">Google Form खोलें</a>
-          <a class="btn-whatsapp" href="https://wa.me/9779816622126" target="_blank" rel="noopener noreferrer" id="btn-form-wa">WhatsApp पर संपर्क करें</a>
-        </div>
-        <div class="form-frame-wrap">
+        <div class="form-frame-wrap" id="form-container">
           <iframe
             id="google-form-iframe"
             title="Free AI Master Class Registration Form"
@@ -433,30 +428,27 @@
 
   <footer role="contentinfo">
     <div>Mind Tech Official World</div>
-    <div class="cta-row">
-      <a href="https://wa.me/9779816622126" target="_blank" rel="noopener noreferrer">WhatsApp: +977 9816622126</a>
-      <a href="https://www.youtube.com/results?search_query=Mind+Tech+Official+World" target="_blank" rel="noopener noreferrer">YouTube</a>
-      <a href="#register" id="footer-reg">Register</a>
-    </div>
+    <div id="footer-note">Free AI Master Class</div>
   </footer>
 
   <script>
+    const FORM_DEADLINE_END = new Date(2026, 11, 26, 23, 59, 59);
+
     const I18N = {
       hi: {
         dir: "ltr",
         pillDate: "27 दिसंबर • दोपहर 1:00 से 3:00 बजे तक",
-        pillSeats: "सीटें: कम से कम 10, ज़्यादा से ज़्यादा 50",
+        pillDeadline: "रजिस्ट्रेशन की अंतिम तिथि: 26 दिसंबर",
+        pillSeats: "सीटें: कम से कम 10, अधिकतम 50",
         pillLang: "भाषा: हिंदी (भारत, नेपाल, पाकिस्तान)",
         title: "Free AI Master Class",
         lead: "यह क्लास पूरी तरह निःशुल्क है। इसमें हम आपको ज़ीरो से सिखाएंगे कि AI का सही इस्तेमाल कैसे करें, प्रॉम्प्ट कैसे बनाएं, बिना कोडिंग के वेबसाइट कैसे बनाएं और अपने काम के टूल्स कैसे तैयार करें।",
         btnRegister: "Register",
-        btnWhatsapp: "WhatsApp: +977 9816622126",
-        btnYoutube: "YouTube: Mind Tech Official World",
-        btnFormTab: "Google Form खोलें",
-        btnFormWa: "WhatsApp पर संपर्क करें",
-        footerReg: "Register",
+        btnWhatsapp: "Contact",
+        btnYoutube: "YouTube",
+        footerNote: "Free AI Master Class",
         strictTitle: "सख्त चेतावनी / ज़रूरी संदेश",
-        strictText: "यह क्लास फ्री है, लेकिन सिर्फ़ उन्हीं लोगों के लिए है जो सच में ज़िंदगी में कुछ करना और सीखना चाहते हैं। अगर आप सिर्फ़ टाइमपास या एंटरटेनमेंट के लिए आ रहे हैं, तो यह क्लास आपके लिए नहीं है। अगर आप पहले से एडवांस यूज़र हैं, तो भी यह क्लास आपके लिए नहीं है—यह एकदम बेसिक से बेसिक यूज़र्स के लिए है। क्लास हिंदी में होगी; भारत, नेपाल और पाकिस्तान के लोग ज्वाइन कर सकते हैं, लेकिन आपको हिंदी, उर्दू या नेपाली में से कम से कम एक भाषा की अच्छी समझ होनी चाहिए।",
+        strictText: "यह क्लास फ्री है, लेकिन सिर्फ़ उन्हीं लोगों के लिए है जो सच में ज़िंदगी में कुछ करना और सीखना चाहते हैं। अगर आप सिर्फ़ टाइमपास या एंटरटेनमेंट के लिए आ रहे हैं, तो यह क्लास आपके लिए नहीं है। अगर आप पहले से एडवांस यूज़र हैं, तो भी यह क्लास आपके लिए नहीं है—यह एकदम बेसिक से बेसिक यूज़र्स के लिए है। रजिस्ट्रेशन 26 दिसंबर तक ही खुला है, उसके बाद फ़ॉर्म एक्सपायर हो जाएगा। क्लास हिंदी में होगी; भारत, नेपाल और पाकिस्तान के लोग ज्वाइन कर सकते हैं, लेकिन आपको हिंदी, उर्दू या नेपाली में से कम से कम एक भाषा की अच्छी समझ होनी चाहिए।",
         summaryTitle: "क्लास की पूरी जानकारी व रिसोर्सेस",
         summarySub: "27 दिसंबर • दोपहर 1:00 से 3:00 बजे तक",
         summaryBody: "इस लाइव क्लास में हम थ्योरी के बजाय प्रैक्टिकल तरीके से सिखाएंगे—कैसे प्रॉपर प्रॉम्प्ट लिखें, कौन-से AI टूल्स सबसे काम के हैं, और कैसे स्टेप-बाय-स्टेप खुद के प्रोजेक्ट व टूल्स बनाएं।",
@@ -473,10 +465,11 @@
         reqTitle: "ज़रूरी शर्तें (फ़ोन, इंटरनेट और सीटें)",
         reqSub: "फ़ॉर्म भरने से पहले जांच लें",
         reqs: [
+          "रजिस्ट्रेशन 26 दिसंबर तक ही मान्य है; इसके बाद फ़ॉर्म एक्सपायर हो जाएगा और आप नहीं भर पाएंगे।",
+          "सीटें सीमित हैं: कम से कम 10 लोग होने पर ही क्लास होगी। यदि 50 से ज़्यादा लोग होते हैं, तो उस पर विचार किया जाएगा या सिर्फ़ 50 लोगों के साथ ही क्लास की जाएगी।",
           "कम से कम 4GB RAM वाला अच्छा Android फ़ोन और तेज़, स्थिर इंटरनेट कनेक्शन ज़रूरी है।",
-          "सिर्फ़ लैपटॉप या कंप्यूटर से काम नहीं चलेगा—मोबाइल और मोबाइल इंटरनेट अनिवार्य है। संभव हो तो साथ में दूसरा फ़ोन या कंप्यूटर भी रखें ताकि सीखना और आसान हो।",
-          "शांत जगह पर बैठें जहाँ बैकग्राउंड में शोर-शराबा न हो।",
-          "सीटें सीमित हैं: कम से कम 10 लोग होने पर ही क्लास होगी, और 50 से ज़्यादा लोग होने पर क्लास नहीं की जाएगी। जल्द से जल्द रजिस्ट्रेशन करें।"
+          "सिर्फ़ लैपटॉप या कंप्यूटर से काम नहीं चलेगा—मोबाइल और मोबाइल इंटरनेट अनिवार्य है। संभव हो तो साथ में दूसरा फ़ोन या कंप्यूटर भी रखें।",
+          "शांत जगह पर बैठें जहाँ बैकग्राउंड में शोर-शराबा न हो।"
         ],
         rulesTitle: "क्लास के नियम और अनुशासन",
         rulesSub: "इन नियमों से सहमत हों तभी फ़ॉर्म भरें",
@@ -487,23 +480,23 @@
           "क्लास शुरू होने के बाद बीच में छोड़कर न जाएं—दिल और मेहनत से पूरा सीखें।"
         ],
         registerTitle: "रजिस्ट्रेशन फ़ॉर्म",
-        registerSub: "नियमों से सहमत होने के बाद ही नीचे दिए गए फ़ॉर्म को भरें"
+        registerSub: "26 दिसंबर तक ही खुला — नियमों से सहमत होने के बाद ही फ़ॉर्म भरें",
+        expiredMsg: "रजिस्ट्रेशन की समय-सीमा (26 दिसंबर) समाप्त हो चुकी है। अब यह फ़ॉर्म बंद है।"
       },
       en: {
         dir: "ltr",
         pillDate: "27 December • 1:00 PM – 3:00 PM",
+        pillDeadline: "Registration Deadline: 26 December",
         pillSeats: "Seats: Min 10, Max 50",
         pillLang: "Medium: Hindi (India, Nepal, Pakistan)",
         title: "Free AI Master Class",
         lead: "This master class is completely free. We will teach from scratch how to use AI properly, craft prompts, build no-code websites, and create practical tools.",
         btnRegister: "Register",
-        btnWhatsapp: "WhatsApp: +977 9816622126",
-        btnYoutube: "YouTube: Mind Tech Official World",
-        btnFormTab: "Open Google Form",
-        btnFormWa: "Contact on WhatsApp",
-        footerReg: "Register",
+        btnWhatsapp: "Contact",
+        btnYoutube: "YouTube",
+        footerNote: "Free AI Master Class",
         strictTitle: "Strict Notice",
-        strictText: "This class is free, but only for people who genuinely want to build something in life and learn seriously. If you are joining only for entertainment, this class is not for you. If you are already an advanced user, this is also not for you—it is strictly for basic beginners. The class will be in Hindi; participants from India, Nepal, and Pakistan can join, provided you understand at least one of Hindi, Urdu, or Nepali well.",
+        strictText: "This class is free, but only for people who genuinely want to build something in life and learn seriously. If you are joining only for entertainment, this class is not for you. If you are already an advanced user, this is also not for you—it is strictly for basic beginners. Registration is open only until 26 December, after which it expires. The class will be in Hindi; participants from India, Nepal, and Pakistan can join, provided you understand at least one of Hindi, Urdu, or Nepali well.",
         summaryTitle: "Class Summary & Resources",
         summarySub: "27 December • 1:00 PM – 3:00 PM",
         summaryBody: "This live class focuses on practical, step-by-step execution: writing effective prompts, picking useful AI models, and building real tools and sites.",
@@ -520,10 +513,11 @@
         reqTitle: "Requirements (Device, Internet & Seats)",
         reqSub: "Check before registering",
         reqs: [
+          "Registration is open only until 26 December; after that the form expires and cannot be submitted.",
+          "Minimum 10 participants are required. If more than 50 register, it will either be reviewed or the class will be conducted with only 50 participants.",
           "A good Android phone with at least 4GB RAM and reliable internet is mandatory.",
-          "A laptop or PC alone is not enough—a mobile device with internet is required. Having a second phone or computer is optional but helpful.",
-          "Sit in a quiet environment with minimal background noise.",
-          "Seats are limited: minimum 10 participants required to run the class, and maximum 50 (if over 50, the class will not proceed). Register early."
+          "A laptop or PC alone is not enough—a mobile device with internet is required. A second phone or computer is optional.",
+          "Sit in a quiet environment with minimal background noise."
         ],
         rulesTitle: "Class Rules & Discipline",
         rulesSub: "Submit the form only if you agree",
@@ -534,23 +528,23 @@
           "Do not leave mid-session—stay focused and committed."
         ],
         registerTitle: "Registration Form",
-        registerSub: "Complete the form below after accepting all rules"
+        registerSub: "Open until 26 December — complete only after accepting all rules",
+        expiredMsg: "The registration deadline (26 December) has passed. This form is now closed."
       },
       ur: {
         dir: "rtl",
         pillDate: "27 دسمبر • دوپہر 1:00 سے 3:00 بجے تک",
+        pillDeadline: "رجسٹریشن کی آخری تاریخ: 26 دسمبر",
         pillSeats: "نشستیں: کم از کم 10، زیادہ سے زیادہ 50",
         pillLang: "زبان: ہندی (بھارت، نیپال، پاکستان)",
         title: "Free AI Master Class",
         lead: "یہ کلاس بالکل مفت ہے۔ اس میں ہم شروع سے سکھائیں گے کہ AI کا درست استعمال کیسے کریں، پرامپٹس کیسے بنائیں، بغیر کوڈنگ ویب سائٹ کیسے بنائیں اور ٹولز کیسے تیار کریں۔",
         btnRegister: "Register",
-        btnWhatsapp: "WhatsApp: +977 9816622126",
-        btnYoutube: "YouTube: Mind Tech Official World",
-        btnFormTab: "Google Form کھولیں",
-        btnFormWa: "WhatsApp پر رابطہ کریں",
-        footerReg: "Register",
+        btnWhatsapp: "Contact",
+        btnYoutube: "YouTube",
+        footerNote: "Free AI Master Class",
         strictTitle: "سخت تنبیہ / ضروری پیغام",
-        strictText: "یہ کلاس مفت ہے مگر صرف ان لوگوں کے لیے ہے جو واقعی زندگی میں کچھ کرنا اور سیکھنا چاہتے ہیں۔ اگر آپ صرف تفریح کے لیے آ رہے ہیں تو یہ کلاس آپ کے لیے نہیں ہے۔ اگر آپ پہلے سے ایڈوانس یوزر ہیں تب بھی یہ کلاس آپ کے لیے نہیں ہے—یہ بالکل بنیادی صارفین کے لیے ہے۔ کلاس ہندی میں ہوگی؛ بھارت، نیپال اور پاکستان کے لوگ شامل ہو سکتے ہیں بشرطیکہ آپ ہندی، اردو یا نیپالی میں سے کم از کم ایک زبان اچھی طرح سمجھتے ہوں۔",
+        strictText: "یہ کلاس مفت ہے مگر صرف ان لوگوں کے لیے ہے جو واقعی زندگی میں کچھ کرنا اور سیکھنا چاہتے ہیں۔ اگر آپ صرف تفریح کے لیے آ رہے ہیں تو یہ کلاس آپ کے لیے نہیں ہے۔ اگر آپ پہلے سے ایڈوانس یوزر ہیں تب بھی یہ کلاس آپ کے لیے نہیں ہے—یہ بالکل بنیادی صارفین کے لیے ہے۔ رجسٹریشن صرف 26 دسمبر تک کھلا ہے، اس کے بعد ختم ہو جائے گا۔ کلاس ہندی میں ہوگی؛ بھارت، نیپال اور پاکستان کے لوگ شامل ہو سکتے ہیں بشرطیکہ آپ ہندی، اردو یا نیپالی میں سے کم از کم ایک زبان اچھی طرح سمجھتے ہوں۔",
         summaryTitle: "کلاس کا خلاصہ اور وسائل",
         summarySub: "27 دسمبر • دوپہر 1:00 سے 3:00 بجے تک",
         summaryBody: "اس لائیو سیشن میں عملی طور پر پرامپٹ لکھنا، مفید AI ماڈلز کا انتخاب، اور ٹولز و ویب سائٹس بنانا سکھایا جائے گا۔",
@@ -567,10 +561,11 @@
         reqTitle: "ضروری شرائط (فون، انٹرنیٹ اور نشستیں)",
         reqSub: "فارم بھرنے سے پہلے پڑھ لیں",
         reqs: [
+          "رجسٹریشن صرف 26 دسمبر تک ہے؛ اس کے بعد فارم ایکسپائر ہو جائے گا۔",
+          "کم از کم 10 افراد ضروری ہیں۔ 50 سے زائد ہونے پر یا تو غور کیا جائے گا یا صرف 50 افراد کے ساتھ کلاس ہوگی۔",
           "کم از کم 4GB RAM والا اچھا Android فون اور مستحکم انٹرنیٹ لازمی ہے۔",
           "صرف لیپ ٹاپ یا کمپیوٹر کافی نہیں؛ موبائل اور انٹرنیٹ ضروری ہے۔ دوسرا فون یا کمپیوٹر ہو تو بہتر ہے۔",
-          "پرسکون جگہ پر بیٹھیں جہاں شور نہ ہو۔",
-          "نشستیں محدود ہیں: کم از کم 10 افراد پر کلاس ہوگی اور 50 سے زائد ہونے پر نہیں ہوگی۔ جلد رجسٹریشن کریں۔"
+          "پرسکون جگہ پر بیٹھیں جہاں شور نہ ہو۔"
         ],
         rulesTitle: "کلاس کے قواعد و ضوابط",
         rulesSub: "اتفاق ہو تو ہی فارم بھریں",
@@ -581,23 +576,23 @@
           "کلاس کے درمیان نہ چھوڑیں اور پوری توجہ سے سیکھیں۔"
         ],
         registerTitle: "رجسٹریشن فارم",
-        registerSub: "قواعد سے متفق ہونے کے بعد نیچے فارم پُر کریں"
+        registerSub: "26 دسمبر تک کھلا — قواعد سے متفق ہونے کے بعد فارم پُر کریں",
+        expiredMsg: "رجسٹریشن کی آخری تاریخ (26 دسمبر) گزر چکی ہے۔ اب فارم بند ہے۔"
       },
       ne: {
         dir: "ltr",
         pillDate: "२७ डिसेम्बर • दिउँसो १:०० देखि ३:०० बजेसम्म",
-        pillSeats: "सिट: कम्तीमा १०, बढीमा ५०",
+        pillDeadline: "दर्ताको अन्तिम मिति: २६ डिसेम्बर",
+        pillSeats: "सिट: कम्तीमा १०, अधिकतम ५०",
         pillLang: "माध्यम: हिन्दी (भारत, नेपाल, पाकिस्तान)",
         title: "Free AI Master Class",
         lead: "यो क्लास पूर्ण रूपमा निःशुल्क छ। यसमा हामी सुरुदेखि AI को सही प्रयोग, प्रम्प्ट निर्माण, कोडिङ बिना वेबसाइट र उपयोगी टूल्स बनाउन सिकाउनेछौँ।",
         btnRegister: "Register",
-        btnWhatsapp: "WhatsApp: +977 9816622126",
-        btnYoutube: "YouTube: Mind Tech Official World",
-        btnFormTab: "Google Form खोल्नुहोस्",
-        btnFormWa: "WhatsApp मा सम्पर्क गर्नुहोस्",
-        footerReg: "Register",
+        btnWhatsapp: "Contact",
+        btnYoutube: "YouTube",
+        footerNote: "Free AI Master Class",
         strictTitle: "कडा सूचना / अनिवार्य सन्देश",
-        strictText: "यो क्लास निःशुल्क छ, तर जीवनमा साँच्चै केही गर्न र सिक्न चाहनेहरूका लागि मात्र हो। मनोरञ्जनका लागि मात्र जोइन गर्ने हो भने यो क्लास तपाईंको लागि होइन। पहिले नै एडभान्स हुनुहुन्छ भने पनि यो क्लास तपाईंको लागि होइन—यो आधारभूत प्रयोगकर्ताका लागि हो। क्लास हिन्दीमा हुनेछ; भारत, नेपाल र पाकिस्तानका सहभागीले हिन्दी, उर्दू वा नेपालीमध्ये कम्तीमा एक भाषा राम्रोसँग बुझ्नुपर्छ।",
+        strictText: "यो क्लास निःशुल्क छ, तर जीवनमा साँच्चै केही गर्न र सिक्न चाहनेहरूका लागि मात्र हो। मनोरञ्जनका लागि मात्र जोइन गर्ने हो भने यो क्लास तपाईंको लागि होइन। पहिले नै एडभान्स हुनुहुन्छ भने पनि यो क्लास तपाईंको लागि होइन—यो आधारभूत प्रयोगकर्ताका लागि हो। दर्ता २६ डिसेम्बरसम्म मात्र खुला छ, त्यसपछि फारम एक्सपायर हुनेछ। क्लास हिन्दीमा हुनेछ; भारत, नेपाल र पाकिस्तानका सहभागीले हिन्दी, उर्दू वा नेपालीमध्ये कम्तीमा एक भाषा राम्रोसँग बुझ्नुपर्छ।",
         summaryTitle: "क्लासको विवरण र स्रोतहरू",
         summarySub: "२७ डिसेम्बर • दिउँसो १:०० देखि ३:०० बजेसम्म",
         summaryBody: "यो लाइभ सत्रमा प्रयोगात्मक रूपमा प्रम्प्ट लेखन, उपयोगी AI मोडेल छनोट, र टूल्स तथा वेबसाइट निर्माण सिकाइनेछ।",
@@ -614,10 +609,11 @@
         reqTitle: "आवश्यकताहरू (फोन, इन्टरनेट र सिट)",
         reqSub: "फारम भर्नुअघि जाँच्नुहोस्",
         reqs: [
+          "दर्ता २६ डिसेम्बरसम्म मात्र मान्य छ; त्यसपछि फारम एक्सपायर हुनेछ।",
+          "कम्तीमा १० जना भए मात्र क्लास हुनेछ। ५० भन्दा बढी भए विचार गरिनेछ वा ५० जनासँग मात्र क्लास हुनेछ।",
           "कम्तीमा 4GB RAM भएको राम्रो Android फोन र स्थिर इन्टरनेट अनिवार्य छ।",
           "ल्यापटप वा कम्प्युटर मात्र भएर पुग्दैन; मोबाइल र इन्टरनेट चाहिन्छ। दोस्रो फोन वा कम्प्युटर भए अझ सहज हुन्छ।",
-          "शान्त ठाउँमा बस्नुहोस् जहाँ हल्ला नहोस्।",
-          "सिट सीमित छ: कम्तीमा १० जना भए मात्र क्लास हुनेछ, ५० भन्दा बढी भए हुने छैन। छिटो दर्ता गर्नुहोस्।"
+          "शान्त ठाउँमा बस्नुहोस् जहाँ हल्ला नहोस्।"
         ],
         rulesTitle: "क्लासका नियम र अनुशासन",
         rulesSub: "सहमति भए मात्र फारम भर्नुहोस्",
@@ -628,7 +624,8 @@
           "क्लास बीचमै नछोड्नुहोस् र लगनका साथ सिक्नुहोस्।"
         ],
         registerTitle: "दर्ता फारम",
-        registerSub: "नियम स्वीकार गरेपछि तलको फारम भर्नुहोस्"
+        registerSub: "२६ डिसेम्बरसम्म खुला — नियम स्वीकार गरेपछि फारम भर्नुहोस्",
+        expiredMsg: "दर्ताको अन्तिम मिति (२६ डिसेम्बर) सकिएको छ। अब फारम बन्द छ।"
       }
     };
 
@@ -645,6 +642,13 @@
       document.getElementById(id).innerHTML = items.map(text => `<li>${text}</li>`).join("");
     }
 
+    function updateFormDeadline(expiredMsg) {
+      const container = document.getElementById("form-container");
+      if (new Date() > FORM_DEADLINE_END) {
+        container.innerHTML = `<div class="expired-box">${expiredMsg}</div>`;
+      }
+    }
+
     function setLanguage(lang) {
       const d = I18N[lang] || I18N.hi;
       document.documentElement.lang = lang;
@@ -652,6 +656,7 @@
       document.body.dir = d.dir;
 
       document.getElementById("pill-date").textContent = d.pillDate;
+      document.getElementById("pill-deadline").textContent = d.pillDeadline;
       document.getElementById("pill-seats").textContent = d.pillSeats;
       document.getElementById("pill-lang").textContent = d.pillLang;
       document.getElementById("hero-title").textContent = d.title;
@@ -659,9 +664,7 @@
       document.getElementById("btn-register").textContent = d.btnRegister;
       document.getElementById("btn-whatsapp").textContent = d.btnWhatsapp;
       document.getElementById("btn-youtube").textContent = d.btnYoutube;
-      document.getElementById("btn-form-tab").textContent = d.btnFormTab;
-      document.getElementById("btn-form-wa").textContent = d.btnFormWa;
-      document.getElementById("footer-reg").textContent = d.footerReg;
+      document.getElementById("footer-note").textContent = d.footerNote;
       document.getElementById("strict-title").textContent = d.strictTitle;
       document.getElementById("strict-text").textContent = d.strictText;
       document.getElementById("summary-title").textContent = d.summaryTitle;
@@ -680,6 +683,7 @@
       renderCards("syllabus-grid", d.modules);
       renderList("req-list", d.reqs);
       renderList("rules-list", d.rules);
+      updateFormDeadline(d.expiredMsg);
 
       document.querySelectorAll(".lang-btn").forEach(btn => {
         btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
