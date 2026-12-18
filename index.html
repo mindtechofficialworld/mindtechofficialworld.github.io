@@ -7,7 +7,6 @@
   <style>
     :root {
       --bg: #070b14;
-      --bg-elev: #0e1525;
       --card: rgba(16, 25, 44, 0.92);
       --card-border: rgba(148, 163, 184, 0.22);
       --text: #f8fafc;
@@ -40,7 +39,7 @@
       line-height: 2.08;
     }
 
-    a:focus-visible, button:focus-visible, iframe:focus-visible {
+    a:focus-visible, button:focus-visible {
       outline: 3px solid var(--accent);
       outline-offset: 3px;
     }
@@ -174,9 +173,6 @@
     }
 
     .btn-primary {
-      appearance: none;
-      border: 0;
-      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -212,6 +208,13 @@
       text-decoration: none;
       padding: 13px 20px;
       border-radius: 13px;
+    }
+
+    .status-note {
+      margin-top: 14px;
+      color: #fde68a;
+      font-weight: 600;
+      font-size: 0.95rem;
     }
 
     .strict-box {
@@ -284,34 +287,6 @@
     .list-card li { margin-bottom: 10px; }
     .list-card li:last-child { margin-bottom: 0; }
 
-    .register-panel {
-      background: var(--bg-elev);
-      border: 1px solid var(--card-border);
-      border-radius: 22px;
-      padding: 26px;
-    }
-
-    .form-frame-wrap {
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--card-border);
-      background: #0b1220;
-    }
-
-    .form-frame-wrap iframe {
-      display: block;
-      width: 100%;
-      min-height: 920px;
-      border: 0;
-    }
-
-    .expired-box {
-      padding: 28px;
-      text-align: center;
-      color: #fde68a;
-      font-weight: 700;
-    }
-
     footer {
       max-width: var(--max);
       margin: 48px auto 0;
@@ -328,7 +303,6 @@
 
     @media (max-width: 640px) {
       .hero { padding: 26px 18px; }
-      .register-panel { padding: 18px; }
     }
   </style>
 </head>
@@ -362,10 +336,11 @@
       <h1 id="hero-title">Free AI Master Class</h1>
       <p class="hero-lead" id="hero-lead"></p>
       <div class="cta-row">
-        <button type="button" class="btn-primary" id="btn-register" aria-expanded="false" aria-controls="register">Register</button>
+        <a class="btn-primary" id="btn-register" href="https://docs.google.com/forms/d/e/1FAIpQLSfOLrFd_El0UKC7is-2DHd6K4yd9UEUO-vwlwGxtU9Yvg0utw/viewform?usp=sharing&ouid=105602158284970678817" target="_blank" rel="noopener noreferrer">Register</a>
         <a class="btn-whatsapp" href="https://wa.me/9779816622126" target="_blank" rel="noopener noreferrer" id="btn-whatsapp">WhatsApp</a>
         <a class="btn-secondary" href="https://www.youtube.com/@MindTechOfficialWorld" target="_blank" rel="noopener noreferrer" id="btn-youtube">YouTube</a>
       </div>
+      <p class="status-note" id="status-note" hidden></p>
 
       <div class="strict-box" role="region" aria-labelledby="strict-title">
         <h2 id="strict-title">सख्त चेतावनी / ज़रूरी संदेश</h2>
@@ -411,23 +386,6 @@
         <ul id="rules-list"></ul>
       </div>
     </section>
-
-    <section id="register" aria-labelledby="register-title" hidden>
-      <div class="section-head">
-        <h2 id="register-title">रजिस्ट्रेशन फ़ॉर्म</h2>
-        <p id="register-sub"></p>
-      </div>
-      <div class="register-panel">
-        <div class="form-frame-wrap" id="form-container">
-          <iframe
-            id="google-form-iframe"
-            title="Free AI Master Class Registration Form"
-            data-src="https://docs.google.com/forms/d/e/1FAIpQLSfOLrFd_El0UKC7is-2DHd6K4yd9UEUO-vwlwGxtU9Yvg0utw/viewform?embedded=true"
-            loading="lazy"
-          ></iframe>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer role="contentinfo">
@@ -437,7 +395,6 @@
 
   <script>
     const FORM_DEADLINE_END = new Date(2026, 11, 26, 23, 59, 59);
-    let formOpened = false;
 
     const I18N = {
       hi: {
@@ -484,8 +441,6 @@
           "फ़ॉर्म में सही और साफ़ जानकारी दें; समझने में दिक्कत हो तो एडमिन से सीधे संपर्क करें।",
           "क्लास शुरू होने के बाद बीच में छोड़कर न जाएं—दिल और मेहनत से पूरा सीखें।"
         ],
-        registerTitle: "रजिस्ट्रेशन फ़ॉर्म",
-        registerSub: "26 दिसंबर तक ही खुला — नियमों से सहमत होने के बाद ही फ़ॉर्म भरें",
         expiredMsg: "रजिस्ट्रेशन की समय-सीमा (26 दिसंबर) समाप्त हो चुकी है। अब यह फ़ॉर्म बंद है।"
       },
       en: {
@@ -532,8 +487,6 @@
           "Provide accurate details in the form; contact the admin if you need help.",
           "Do not leave mid-session—stay focused and committed."
         ],
-        registerTitle: "Registration Form",
-        registerSub: "Open until 26 December — complete only after accepting all rules",
         expiredMsg: "The registration deadline (26 December) has passed. This form is now closed."
       },
       ur: {
@@ -580,8 +533,6 @@
           "فارم میں درست معلومات دیں؛ ضرورت ہو تو ایڈمن سے رابطہ کریں۔",
           "کلاس کے درمیان نہ چھوڑیں اور پوری توجہ سے سیکھیں۔"
         ],
-        registerTitle: "رجسٹریشن فارم",
-        registerSub: "26 دسمبر تک کھلا — قواعد سے متفق ہونے کے بعد فارم پُر کریں",
         expiredMsg: "رجسٹریشن کی آخری تاریخ (26 دسمبر) گزر چکی ہے۔ اب فارم بند ہے۔"
       },
       ne: {
@@ -628,8 +579,6 @@
           "फारममा सही विवरण दिनुहोस्; समस्या भए एडमिनसँग सम्पर्क गर्नुहोस्।",
           "क्लास बीचमै नछोड्नुहोस् र लगनका साथ सिक्नुहोस्।"
         ],
-        registerTitle: "दर्ता फारम",
-        registerSub: "२६ डिसेम्बरसम्म खुला — नियम स्वीकार गरेपछि फारम भर्नुहोस्",
         expiredMsg: "दर्ताको अन्तिम मिति (२६ डिसेम्बर) सकिएको छ। अब फारम बन्द छ।"
       }
     };
@@ -647,27 +596,17 @@
       document.getElementById(id).innerHTML = items.map(text => `<li>${text}</li>`).join("");
     }
 
-    function updateFormDeadline(expiredMsg) {
-      const container = document.getElementById("form-container");
+    function applyDeadlineState(expiredMsg) {
+      const regLink = document.getElementById("btn-register");
+      const note = document.getElementById("status-note");
       if (new Date() > FORM_DEADLINE_END) {
-        container.innerHTML = `<div class="expired-box">${expiredMsg}</div>`;
+        regLink.removeAttribute("href");
+        regLink.setAttribute("aria-disabled", "true");
+        note.hidden = false;
+        note.textContent = expiredMsg;
+      } else {
+        note.hidden = true;
       }
-    }
-
-    function openRegisterForm() {
-      const section = document.getElementById("register");
-      const btn = document.getElementById("btn-register");
-      const iframe = document.getElementById("google-form-iframe");
-
-      section.hidden = false;
-      btn.setAttribute("aria-expanded", "true");
-
-      if (!formOpened && iframe && iframe.dataset.src && new Date() <= FORM_DEADLINE_END) {
-        iframe.src = iframe.dataset.src;
-        formOpened = true;
-      }
-
-      section.scrollIntoView({ behavior: "smooth" });
     }
 
     function setLanguage(lang) {
@@ -698,13 +637,11 @@
       document.getElementById("req-sub").textContent = d.reqSub;
       document.getElementById("rules-title").textContent = d.rulesTitle;
       document.getElementById("rules-sub").textContent = d.rulesSub;
-      document.getElementById("register-title").textContent = d.registerTitle;
-      document.getElementById("register-sub").textContent = d.registerSub;
 
       renderCards("syllabus-grid", d.modules);
       renderList("req-list", d.reqs);
       renderList("rules-list", d.rules);
-      updateFormDeadline(d.expiredMsg);
+      applyDeadlineState(d.expiredMsg);
 
       document.querySelectorAll(".lang-btn").forEach(btn => {
         btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
@@ -714,8 +651,6 @@
     document.querySelectorAll(".lang-btn").forEach(btn => {
       btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
     });
-
-    document.getElementById("btn-register").addEventListener("click", openRegisterForm);
 
     setLanguage("hi");
   </script>
