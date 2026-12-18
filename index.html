@@ -1,203 +1,629 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mind Tech Official World</title>
-  <meta name="description" content="Mind Tech Official World — Free AI Master Class for blind and beginner learners: class timing, post-registration steps, full syllabus, privacy details, and registration." />
+  <title>Mind Tech Official World — Free AI Master Class for Blind Users</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    :root {
+      --bg: #070b14;
+      --bg-elev: #0e1525;
+      --card: rgba(16, 25, 44, 0.88);
+      --card-border: rgba(148, 163, 184, 0.2);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-glow: rgba(56, 189, 248, 0.28);
+      --radius: 18px;
+      --max: 1120px;
     }
 
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
     body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 24px;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 0%, rgba(129, 140, 248, 0.18), transparent 45%),
+        var(--bg);
+      color: var(--text);
       line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    body[dir="rtl"] {
+      font-family: "Noto Nastaliq Urdu", "Geeza Pro", Tahoma, sans-serif;
+      line-height: 2.05;
+    }
+
+    a:focus-visible, button:focus-visible, iframe:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 1000;
+      background: var(--accent);
+      color: #04101d;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 16px; }
+
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.85);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .topbar-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 16px var(--accent-glow);
+    }
+
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: 1px solid var(--card-border);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lang-btn:hover { color: var(--text); border-color: var(--accent); }
+    .lang-btn[aria-pressed="true"] {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #051120;
+      border-color: transparent;
+      box-shadow: 0 6px 20px var(--accent-glow);
     }
 
     main {
-      width: 100%;
-      max-width: 720px;
+      max-width: var(--max);
       margin: 0 auto;
-      background-color: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
+      padding: 36px 20px 72px;
+    }
+
+    .hero {
+      background: linear-gradient(145deg, rgba(16, 25, 44, 0.95), rgba(11, 18, 33, 0.92));
+      border: 1px solid var(--card-border);
+      border-radius: 26px;
       padding: 40px 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 18px;
     }
 
     h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
-      color: #0f172a;
+      margin: 0 0 14px;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      line-height: 1.2;
+      font-weight: 800;
     }
 
-    .lead {
-      font-size: 1.125rem;
-      color: #334155;
-      margin-bottom: 28px;
+    .hero-lead {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 780px;
     }
 
-    section {
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 1px solid #e2e8f0;
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
     }
 
-    h2 {
-      font-size: 1.25rem;
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #04101d;
+      font-weight: 800;
+      text-decoration: none;
+      padding: 14px 24px;
+      border-radius: 14px;
+      box-shadow: 0 10px 28px var(--accent-glow);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text);
+      border: 1px solid var(--card-border);
       font-weight: 600;
-      margin-bottom: 10px;
-      color: #0f172a;
+      text-decoration: none;
+      padding: 14px 20px;
+      border-radius: 14px;
     }
 
-    ul {
-      padding-left: 20px;
-      color: #334155;
+    section { margin-top: 44px; }
+    .section-head { margin-bottom: 20px; }
+    .section-head h2 { margin: 0 0 6px; font-size: clamp(1.45rem, 2.6vw, 2rem); }
+    .section-head p { margin: 0; color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
     }
 
-    li {
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
       margin-bottom: 8px;
     }
 
-    .register-box {
-      margin-top: 28px;
-      padding-top: 24px;
-      border-top: 1px solid #e2e8f0;
+    .card h3 { margin: 0 0 8px; font-size: 1.15rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.96rem; }
+
+    .summary-box {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(129, 140, 248, 0.1));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: var(--radius);
+      padding: 26px;
     }
 
-    .register-btn {
-      display: inline-block;
-      padding: 12px 20px;
-      border-radius: 8px;
-      background-color: #0f172a;
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 1rem;
-      font-weight: 600;
+    .register-panel {
+      background: var(--bg-elev);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 28px;
     }
 
-    .register-btn:hover,
-    .register-btn:focus {
-      background-color: #1e293b;
-      outline: 2px solid #0f172a;
-      outline-offset: 2px;
-    }
-
-    footer {
-      width: 100%;
-      max-width: 720px;
-      margin: 24px auto 0;
-      padding: 20px 24px;
-      background-color: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-    }
-
-    .footer-title {
-      font-size: 0.95rem;
-      font-weight: 600;
-      margin-bottom: 12px;
-      color: #0f172a;
-    }
-
-    .social-list {
-      list-style: none;
-      padding-left: 0;
+    .register-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
+      margin: 16px 0 22px;
     }
 
-    .social-item {
+    .form-frame-wrap {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+      background: #0b1220;
+    }
+
+    .form-frame-wrap iframe {
+      display: block;
+      width: 100%;
+      min-height: 760px;
+      border: 0;
+    }
+
+    .form-note { margin-top: 12px; font-size: 0.92rem; color: var(--muted); }
+
+    .tools-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .tool-pill {
       padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      background-color: #f1f5f9;
-      color: #0f172a;
-      font-size: 0.95rem;
-      font-weight: 500;
-      margin-bottom: 0;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--card-border);
+      color: var(--muted);
+      font-size: 0.9rem;
     }
 
-    footer a {
-      color: #0f172a;
-      text-decoration: underline;
-      font-weight: 500;
+    footer {
+      max-width: var(--max);
+      margin: 48px auto 0;
+      padding: 24px 20px 44px;
+      border-top: 1px solid var(--card-border);
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 0.92rem;
     }
 
-    footer a:hover,
-    footer a:focus {
-      outline: 2px solid #0f172a;
-      outline-offset: 2px;
-    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
-  <main>
-    <h1>Mind Tech Official World</h1>
-    <p class="lead">Free AI Master Class designed for blind users and complete beginners with zero prior coding experience.</p>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
-    <section id="timing">
-      <h2>Class Timing and Schedule</h2>
-      <ul>
-        <li><strong>Duration:</strong> 2 Hours live session on Google Meet.</li>
-        <li><strong>Session Time:</strong> Exact date and time will be shared with registered participants via email and Telegram channel.</li>
-        <li><strong>Accessibility:</strong> Screen-reader friendly workflow (TalkBack, NVDA, JAWS, VoiceOver) and step-by-step guidance.</li>
-      </ul>
-    </section>
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Mind Tech Official World</span>
+      </a>
 
-    <section id="after-registration">
-      <h2>What Happens After Registration</h2>
-      <ul>
-        <li><strong>Confirmation and Updates:</strong> Registered learners receive class announcements, schedule reminders, and joining instructions.</li>
-        <li><strong>Google Meet Access:</strong> The live Google Meet link is shared ahead of the session.</li>
-        <li><strong>Community Channel:</strong> Participants can join the Telegram channel for updates, resources, and follow-up support.</li>
-      </ul>
-    </section>
-
-    <section id="syllabus">
-      <h2>What You Will Learn in the Class</h2>
-      <ul>
-        <li><strong>AI Basics and Prompting:</strong> How to give clear instructions to AI tools without writing code.</li>
-        <li><strong>Website Creation and Design:</strong> How to design, build, and update websites using AI.</li>
-        <li><strong>Mobile App and Tool Building:</strong> How to create apps and practical tools from mobile devices.</li>
-        <li><strong>GitHub Workflow:</strong> How to upload, organize, and manage projects on GitHub.</li>
-        <li><strong>Google AI Studio and AI Tools:</strong> Practical workflows in Google AI Studio and popular AI platforms.</li>
-      </ul>
-    </section>
-
-    <section id="privacy-policy">
-      <h2>Privacy Policy and Data Use</h2>
-      <ul>
-        <li>Information submitted in the registration form (such as name, email, device, and screen reader) is used only to organize the free AI Master Class, share session details, and support accessibility needs.</li>
-        <li>No data is sold to third parties.</li>
-      </ul>
-    </section>
-
-    <div class="register-box">
-      <a id="register-button" class="register-btn" href="#register-button" role="button">Register for Free Class</a>
+      <nav class="lang-bar" aria-label="Language switcher">
+        <button type="button" class="lang-btn" data-lang="hi" aria-pressed="true">हिंदी</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English</button>
+        <button type="button" class="lang-btn" data-lang="ur" aria-pressed="false">اردو</button>
+        <button type="button" class="lang-btn" data-lang="ne" aria-pressed="false">नेपाली</button>
+      </nav>
     </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="badge" id="hero-badge">TalkBack &amp; Screen Reader Friendly • Google Meet</div>
+      <h1 id="hero-title">Free AI Master Class for Blind Users</h1>
+      <p class="hero-lead" id="hero-lead"></p>
+      <div class="cta-row">
+        <a class="btn-primary" href="#register" id="cta-register">Register Now</a>
+        <a class="btn-secondary" href="#syllabus" id="cta-syllabus">Explore Syllabus</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="summary-heading">
+      <div class="section-head">
+        <h2 id="summary-heading">Session Summary</h2>
+        <p id="summary-sub"></p>
+      </div>
+      <div class="summary-box">
+        <p id="summary-text"></p>
+      </div>
+    </section>
+
+    <section id="syllabus" aria-labelledby="syllabus-heading">
+      <div class="section-head">
+        <h2 id="syllabus-heading">What You Will Learn</h2>
+        <p id="syllabus-sub"></p>
+      </div>
+      <div class="grid" id="syllabus-grid"></div>
+    </section>
+
+    <section aria-labelledby="levels-heading">
+      <div class="section-head">
+        <h2 id="levels-heading">Participant Levels</h2>
+        <p id="levels-sub"></p>
+      </div>
+      <div class="grid" id="levels-grid"></div>
+    </section>
+
+    <section id="register" aria-labelledby="register-heading">
+      <div class="section-head">
+        <h2 id="register-heading">Registration Form</h2>
+        <p id="register-sub"></p>
+      </div>
+      <div class="register-panel">
+        <div class="register-actions">
+          <a class="btn-primary" id="open-form-external" href="#register" rel="noopener noreferrer">Open Google Form in New Tab</a>
+          <a class="btn-secondary" href="./multi-tool/" id="open-multi-tool">Multi-Tool Dashboard</a>
+        </div>
+        <div class="form-frame-wrap">
+          <iframe
+            id="google-form-iframe"
+            title="Free AI Master Class for Blind Users — Registration Form"
+            src="about:blank"
+            loading="lazy"
+          ></iframe>
+        </div>
+        <p class="form-note" id="form-note"></p>
+      </div>
+    </section>
+
+    <section aria-labelledby="ecosystem-heading">
+      <div class="section-head">
+        <h2 id="ecosystem-heading">Tools &amp; Projects</h2>
+        <p id="ecosystem-sub"></p>
+      </div>
+      <div class="tools-strip">
+        <span class="tool-pill">Lua &amp; AndroLua</span>
+        <span class="tool-pill">Piper TTS &amp; Sherpa-ONNX</span>
+        <span class="tool-pill">Kokoro &amp; ElevenLabs</span>
+        <span class="tool-pill">Google AI Studio</span>
+        <span class="tool-pill">GitHub Pages</span>
+        <span class="tool-pill">Archive Lens</span>
+        <span class="tool-pill">Advance Media Player</span>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <p class="footer-title">Mind Tech Official World — Social Channels</p>
-    <ul aria-label="Social Media Channels" class="social-list">
-      <li class="social-item">YouTube: <a href="https://www.youtube.com/@mindtechofficialworld" target="_blank" rel="noopener noreferrer">Mind Tech Official World</a></li>
-      <li class="social-item">TikTok: Mind Tech Official World</li>
-      <li class="social-item">Instagram: Mind Tech Official World</li>
-      <li class="social-item">Facebook: Mind Tech Official World</li>
-    </ul>
+  <footer role="contentinfo">
+    <div id="footer-copy">Mind Tech Official World • Accessibility First AI Education</div>
+    <div>
+      <a href="#top">Top</a>
+      ·
+      <a href="#register" id="footer-reg">Register</a>
+    </div>
   </footer>
+
+  <script>
+    const FORM_URL = "";
+
+    const I18N = {
+      hi: {
+        dir: "ltr",
+        badge: "TalkBack और स्क्रीन रीडर फ्रेंडली • Google Meet",
+        title: "Free AI Master Class for Blind Users",
+        lead: "बिना कोडिंग के AI टूल्स को आसान और प्रैक्टिकल तरीके से सीखें — प्रॉम्प्टिंग, Text-to-Audio व वॉइस जनरेशन, नो-कोड वेबसाइट, Lua व AndroLua टूल्स, और GitHub व Google AI Studio वर्कफ़्लो।",
+        ctaRegister: "रजिस्टर करें",
+        ctaSyllabus: "सिलेबस देखें",
+        summaryHeading: "सत्र का सारांश (Summary)",
+        summarySub: "यह क्लास खास तौर पर ब्लाइंड यूज़र्स और शुरुआती लोगों के लिए है",
+        summaryText: "यह Google Meet पर होने वाला एक निःशुल्क ऑनलाइन सत्र है। इसमें आप बिना कोडिंग के सही प्रॉम्प्ट लिखना, AI से Text-to-Audio और आवाज़ें बनाना, नो-कोड वेबसाइट तैयार करना, Lua और AndroLua से काम के टूल्स बनाना, तथा GitHub और Google AI Studio पर प्रोजेक्ट्स संभालना सीखेंगे।",
+        syllabusHeading: "आप क्या सीखेंगे",
+        syllabusSub: "स्टेप-बाय-स्टेप प्रैक्टिकल मॉड्यूल",
+        modules: [
+          { tag: "01 • Prompting", title: "प्रॉपर प्रॉम्प्ट इंजीनियरिंग", desc: "AI को साफ़ और सटीक निर्देश देकर सही आउटपुट, कोड और आइडिया कैसे लें।" },
+          { tag: "02 • Voice AI", title: "Text-to-Audio और वॉइस जनरेशन", desc: "टेक्स्ट से नेचुरल आवाज़ें और ऑडियो तैयार करने के आसान तरीके।" },
+          { tag: "03 • Web", title: "बिना कोडिंग के वेबसाइट बनाना", desc: "AI की मदद से तेज़, साफ़ और एक्सेसिबल वेबसाइट डिज़ाइन व पब्लिश करना।" },
+          { tag: "04 • Tools", title: "Lua और AndroLua से टूल बनाना", desc: "AI से कोड जनरेट करके Android पर काम के यूटिलिटी टूल्स बनाना।" },
+          { tag: "05 • Workflow", title: "GitHub और Google AI Studio", desc: "रिपॉजिटरी, होस्टिंग और AI वर्कस्पेस को व्यवस्थित तरीके से चलाना।" }
+        ],
+        levelsHeading: "लेवल विकल्प",
+        levelsSub: "फ़ॉर्म में यही तीन स्तर उपलब्ध रहेंगे",
+        levels: [
+          { tag: "Level 1", title: "Zero Knowledge", desc: "कोडिंग या AI के बारे में कुछ भी नहीं पता — बिल्कुल शुरुआत से।" },
+          { tag: "Level 2", title: "Basic", desc: "फ़ोन/कंप्यूटर और इंटरनेट की सामान्य जानकारी है।" },
+          { tag: "Level 3", title: "Slightly Above Basic", desc: "AI टूल्स का थोड़ा अनुभव है और इसे बेहतर बनाना चाहते हैं।" }
+        ],
+        registerHeading: "रजिस्ट्रेशन फ़ॉर्म",
+        registerSub: "नीचे दिए गए फ़ॉर्म को भरकर अपनी सीट सुरक्षित करें",
+        openExternal: "नए टैब में Google Form खोलें",
+        openTool: "Multi-Tool Dashboard",
+        formNote: "नोट: FORM_URL में अपना पब्लिश्ड Google Form embed लिंक डालें ताकि फ़ॉर्म सीधे यहीं लोड हो।",
+        ecosystemHeading: "टूल्स और प्रोजेक्ट्स",
+        ecosystemSub: "Mind Tech Official World इकोसिस्टम",
+        footerCopy: "Mind Tech Official World • एक्सेसिबिलिटी-फर्स्ट AI शिक्षा",
+        footerReg: "रजिस्टर"
+      },
+      en: {
+        dir: "ltr",
+        badge: "TalkBack & Screen Reader Friendly • Google Meet",
+        title: "Free AI Master Class for Blind Users",
+        lead: "Learn practical AI workflows with zero coding background: prompting, text-to-audio & voice generation, no-code websites, Lua & AndroLua tools, and GitHub + Google AI Studio workflows.",
+        ctaRegister: "Register Now",
+        ctaSyllabus: "Explore Syllabus",
+        summaryHeading: "Session Summary",
+        summarySub: "Built for blind users and complete beginners",
+        summaryText: "An online Google Meet master class covering clear prompting, text-to-audio and voice synthesis, building no-code websites with AI, creating utility tools with Lua and AndroLua, and managing projects on GitHub and Google AI Studio.",
+        syllabusHeading: "What You Will Learn",
+        syllabusSub: "Practical, screen-reader-friendly modules",
+        modules: [
+          { tag: "01 • Prompting", title: "Effective Prompting", desc: "Write structured prompts so AI delivers accurate results, drafts, and code." },
+          { tag: "02 • Voice AI", title: "Text-to-Audio & Voices", desc: "Generate speech and audio assets using modern TTS workflows." },
+          { tag: "03 • Web", title: "No-Code Websites", desc: "Create and publish clean, accessible web pages with AI assistance." },
+          { tag: "04 • Tools", title: "Lua & AndroLua Tools", desc: "Build practical Android utilities using AI-assisted Lua scripts." },
+          { tag: "05 • Workflow", title: "GitHub & Google AI Studio", desc: "Host sites, organize repositories, and iterate in AI Studio." }
+        ],
+        levelsHeading: "Participant Levels",
+        levelsSub: "Matching the three registration tiers",
+        levels: [
+          { tag: "Level 1", title: "Zero Knowledge", desc: "No prior coding or AI background; starting from scratch." },
+          { tag: "Level 2", title: "Basic", desc: "Comfortable with basic device and internet navigation." },
+          { tag: "Level 3", title: "Slightly Above Basic", desc: "Some hands-on AI usage looking to sharpen workflows." }
+        ],
+        registerHeading: "Registration Form",
+        registerSub: "Complete the embedded form below or open it directly",
+        openExternal: "Open Google Form in New Tab",
+        openTool: "Multi-Tool Dashboard",
+        formNote: "Note: Set FORM_URL in index.html to your published Google Form embed URL.",
+        ecosystemHeading: "Tools & Projects",
+        ecosystemSub: "Mind Tech Official World Ecosystem",
+        footerCopy: "Mind Tech Official World • Accessibility-First AI Education",
+        footerReg: "Register"
+      },
+      ur: {
+        dir: "rtl",
+        badge: "اسکرین ریڈر کے موافق • Google Meet",
+        title: "Free AI Master Class for Blind Users",
+        lead: "بغیر کوڈنگ کے AI ٹولز سیکھیں: پرامپٹنگ، ٹیکسٹ ٹو آڈیو اور آوازیں، نو کوڈ ویب سائٹس، Lua اور AndroLua ٹولز، اور GitHub و Google AI Studio ورک فلو۔",
+        ctaRegister: "رجسٹر کریں",
+        ctaSyllabus: "سلیبس دیکھیں",
+        summaryHeading: "سیشن کا خلاصہ",
+        summarySub: "نابینا صارفین اور مبتدی افراد کے لیے",
+        summaryText: "یہ Google Meet پر ایک مفت آن لائن ماسٹر کلاس ہے جس میں واضح پرامپٹنگ، ٹیکسٹ ٹو آڈیو، بغیر کوڈنگ ویب سائٹ سازی، Lua اور AndroLua سے ٹولز بنانا، اور GitHub و Google AI Studio کا استعمال سکھایا جائے گا۔",
+        syllabusHeading: "آپ کیا سیکھیں گے",
+        syllabusSub: "عملی اور قابل رسائی ماڈیولز",
+        modules: [
+          { tag: "01 • Prompting", title: "بہتر پرامپٹنگ", desc: "AI کو درست ہدایات دے کر مطلوبہ نتائج حاصل کرنا۔" },
+          { tag: "02 • Voice AI", title: "ٹیکسٹ ٹو آڈیو اور آوازیں", desc: "تحریر سے قدرتی آواز اور آڈیو تیار کرنا۔" },
+          { tag: "03 • Web", title: "نو کوڈ ویب سائٹس", desc: "AI کی مدد سے ویب صفحات بنانا اور شائع کرنا۔" },
+          { tag: "04 • Tools", title: "Lua اور AndroLua ٹولز", desc: "AI کے ذریعے Android کے لیے مفید ٹولز تیار کرنا۔" },
+          { tag: "05 • Workflow", title: "GitHub اور Google AI Studio", desc: "پروجیکٹس اور ہوسٹنگ کو منظم رکھنا۔" }
+        ],
+        levelsHeading: "شرکاء کی سطحیں",
+        levelsSub: "فارم کے تین بنیادی درجے",
+        levels: [
+          { tag: "Level 1", title: "Zero Knowledge", desc: "کوڈنگ یا AI کا کوئی علم نہیں، بالکل ابتدا سے۔" },
+          { tag: "Level 2", title: "Basic", desc: "ڈیوائس اور انٹرنیٹ کے بنیادی استعمال سے واقف۔" },
+          { tag: "Level 3", title: "Slightly Above Basic", desc: "AI ٹولز کا تھوڑا تجربہ اور مزید بہتری کے خواہشمند۔" }
+        ],
+        registerHeading: "رجسٹریشن فارم",
+        registerSub: "نیچے دیے گئے فارم کے ذریعے رجسٹریشن مکمل کریں",
+        openExternal: "نئے ٹیب میں Google Form کھولیں",
+        openTool: "Multi-Tool Dashboard",
+        formNote: "نوٹ: FORM_URL میں اپنا Google Form embed لنک شامل کریں۔",
+        ecosystemHeading: "ٹولز اور پروجیکٹس",
+        ecosystemSub: "Mind Tech Official World ایکو سسٹم",
+        footerCopy: "Mind Tech Official World • قابل رسائی AI تعلیم",
+        footerReg: "رجسٹر"
+      },
+      ne: {
+        dir: "ltr",
+        badge: "स्क्रिन रिडर मैत्री • Google Meet",
+        title: "Free AI Master Class for Blind Users",
+        lead: "कोडिङ बिना नै AI टूल्स सरल र व्यावहारिक तरिकाले सिक्नुहोस् — प्रम्प्टिङ, Text-to-Audio र आवाज निर्माण, नो-कोड वेबसाइट, Lua तथा AndroLua टूल्स, र GitHub र Google AI Studio कार्यप्रवाह।",
+        ctaRegister: "दर्ता गर्नुहोस्",
+        ctaSyllabus: "पाठ्यक्रम हेर्नुहोस्",
+        summaryHeading: "सत्रको सारांश",
+        summarySub: "दृष्टिविहीन प्रयोगकर्ता र सुरुवातीहरूका लागि",
+        summaryText: "यो Google Meet मा हुने निःशुल्क अनलाइन सत्र हो। यसमा प्रम्प्ट लेखन, Text-to-Audio, नो-कोड वेबसाइट निर्माण, Lua र AndroLua बाट टूल्स बनाउने तरिका, तथा GitHub र Google AI Studio व्यवस्थापन सिकाइनेछ।",
+        syllabusHeading: "तपाईं के सिक्नुहुनेछ",
+        syllabusSub: "व्यावहारिक मोड्युलहरू",
+        modules: [
+          { tag: "01 • Prompting", title: "प्रभावकारी प्रम्प्टिङ", desc: "AI बाट सटीक नतिजा निकाल्न स्पष्ट निर्देशन दिने तरिका।" },
+          { tag: "02 • Voice AI", title: "Text-to-Audio र आवाज", desc: "टेक्स्टबाट अडियो र आवाज तयार गर्ने अभ्यास।" },
+          { tag: "03 • Web", title: "नो-कोड वेबसाइट", desc: "AI को सहायताले वेबसाइट बनाउने र प्रकाशन गर्ने।" },
+          { tag: "04 • Tools", title: "Lua र AndroLua टूल्स", desc: "AI को मद्दतले Android का लागि उपयोगी टूल्स बनाउने।" },
+          { tag: "05 • Workflow", title: "GitHub र Google AI Studio", desc: "प्रोजेक्ट र होस्टिङ व्यवस्थित गर्ने तरिका।" }
+        ],
+        levelsHeading: "सहभागी स्तरहरू",
+        levelsSub: "फारममा रहने तीन स्तरहरू",
+        levels: [
+          { tag: "Level 1", title: "Zero Knowledge", desc: "कोडिङ वा AI को अनुभव शून्य — सुरुदेखि।" },
+          { tag: "Level 2", title: "Basic", desc: "डिभाइस र इन्टरनेटको आधारभूत ज्ञान भएको।" },
+          { tag: "Level 3", title: "Slightly Above Basic", desc: "AI टूल्सको सामान्य अनुभव र थप निपुणता चाहने।" }
+        ],
+        registerHeading: "दर्ता फारम",
+        registerSub: "तलको फारम भरेर दर्ता पूरा गर्नुहोस्",
+        openExternal: "नयाँ ट्याबमा Google Form खोल्नुहोस्",
+        openTool: "Multi-Tool Dashboard",
+        formNote: "नोट: FORM_URL मा आफ्नो Google Form embed लिंक राख्नुहोस्।",
+        ecosystemHeading: "टूल्स र प्रोजेक्टहरू",
+        ecosystemSub: "Mind Tech Official World इकोसिस्टम",
+        footerCopy: "Mind Tech Official World • पहुँचयोग्य AI शिक्षा",
+        footerReg: "दर्ता"
+      }
+    };
+
+    function renderCards(containerId, items) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = items.map(item => `
+        <article class="card">
+          <span class="card-tag">${item.tag}</span>
+          <h3>${item.title}</h3>
+          <p>${item.desc}</p>
+        </article>
+      `).join("");
+    }
+
+    function setLanguage(lang) {
+      const data = I18N[lang] || I18N.hi;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = data.dir;
+      document.body.dir = data.dir;
+
+      document.getElementById("hero-badge").textContent = data.badge;
+      document.getElementById("hero-title").textContent = data.title;
+      document.getElementById("hero-lead").textContent = data.lead;
+      document.getElementById("cta-register").textContent = data.ctaRegister;
+      document.getElementById("cta-syllabus").textContent = data.ctaSyllabus;
+      document.getElementById("summary-heading").textContent = data.summaryHeading;
+      document.getElementById("summary-sub").textContent = data.summarySub;
+      document.getElementById("summary-text").textContent = data.summaryText;
+      document.getElementById("syllabus-heading").textContent = data.syllabusHeading;
+      document.getElementById("syllabus-sub").textContent = data.syllabusSub;
+      document.getElementById("levels-heading").textContent = data.levelsHeading;
+      document.getElementById("levels-sub").textContent = data.levelsSub;
+      document.getElementById("register-heading").textContent = data.registerHeading;
+      document.getElementById("register-sub").textContent = data.registerSub;
+      document.getElementById("open-form-external").textContent = data.openExternal;
+      document.getElementById("open-multi-tool").textContent = data.openTool;
+      document.getElementById("form-note").textContent = data.formNote;
+      document.getElementById("ecosystem-heading").textContent = data.ecosystemHeading;
+      document.getElementById("ecosystem-sub").textContent = data.ecosystemSub;
+      document.getElementById("footer-copy").textContent = data.footerCopy;
+      document.getElementById("footer-reg").textContent = data.footerReg;
+
+      renderCards("syllabus-grid", data.modules);
+      renderCards("levels-grid", data.levels);
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
+      });
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+    });
+
+    const iframe = document.getElementById("google-form-iframe");
+    const extLink = document.getElementById("open-form-external");
+    if (FORM_URL) {
+      iframe.src = FORM_URL;
+      extLink.href = FORM_URL.replace("?embedded=true", "");
+      extLink.target = "_blank";
+    } else {
+      iframe.srcdoc = `
+        <body style="margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh;background:#0b1220;color:#cbd5e1;font-family:system-ui,sans-serif;text-align:center;padding:24px;">
+          <div>
+            <h2 style="color:#f8fafc;margin:0 0 10px;">Google Form Embed Ready</h2>
+            <p style="max-width:460px;margin:0 auto;line-height:1.6;">
+              Set <code style="color:#38bdf8;">FORM_URL</code> in <code style="color:#38bdf8;">index.html</code> to your published Google Form embed URL so the form loads directly here.
+            </p>
+          </div>
+        </body>
+      `;
+    }
+
+    setLanguage("hi");
+  </script>
 </body>
 </html>
