@@ -3,20 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mind Tech Official World — Free AI Master Class for Blind Users</title>
+  <title>Mind Tech Official World — Free AI Master Class</title>
   <style>
     :root {
       --bg: #070b14;
       --bg-elev: #0e1525;
-      --card: rgba(16, 25, 44, 0.88);
-      --card-border: rgba(148, 163, 184, 0.2);
+      --card: rgba(16, 25, 44, 0.92);
+      --card-border: rgba(148, 163, 184, 0.22);
       --text: #f8fafc;
       --muted: #cbd5e1;
       --accent: #38bdf8;
       --accent-2: #818cf8;
-      --accent-glow: rgba(56, 189, 248, 0.28);
+      --warn: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.12);
+      --warn-border: rgba(251, 191, 36, 0.45);
       --radius: 18px;
-      --max: 1120px;
+      --max: 1080px;
     }
 
     * { box-sizing: border-box; }
@@ -26,17 +28,17 @@
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
       background:
-        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.16), transparent 40%),
+        radial-gradient(circle at 15% 8%, rgba(56, 189, 248, 0.16), transparent 42%),
         radial-gradient(circle at 85% 0%, rgba(129, 140, 248, 0.18), transparent 45%),
         var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.7;
       min-height: 100vh;
     }
 
     body[dir="rtl"] {
       font-family: "Noto Nastaliq Urdu", "Geeza Pro", Tahoma, sans-serif;
-      line-height: 2.05;
+      line-height: 2.08;
     }
 
     a:focus-visible, button:focus-visible, iframe:focus-visible {
@@ -63,7 +65,7 @@
       top: 0;
       z-index: 100;
       backdrop-filter: blur(14px);
-      background: rgba(7, 11, 20, 0.85);
+      background: rgba(7, 11, 20, 0.88);
       border-bottom: 1px solid var(--card-border);
     }
 
@@ -75,7 +77,7 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
 
     .brand {
@@ -93,20 +95,18 @@
       height: 12px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 0 16px var(--accent-glow);
     }
 
     .lang-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      align-items: center;
     }
 
     .lang-btn {
       appearance: none;
       border: 1px solid var(--card-border);
-      background: rgba(15, 23, 42, 0.9);
+      background: rgba(15, 23, 42, 0.92);
       color: var(--muted);
       padding: 8px 14px;
       border-radius: 999px;
@@ -118,139 +118,178 @@
     .lang-btn:hover { color: var(--text); border-color: var(--accent); }
     .lang-btn[aria-pressed="true"] {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #051120;
+      color: #04101d;
       border-color: transparent;
-      box-shadow: 0 6px 20px var(--accent-glow);
     }
 
     main {
       max-width: var(--max);
       margin: 0 auto;
-      padding: 36px 20px 72px;
+      padding: 32px 20px 68px;
     }
 
     .hero {
-      background: linear-gradient(145deg, rgba(16, 25, 44, 0.95), rgba(11, 18, 33, 0.92));
+      background: linear-gradient(145deg, rgba(16, 25, 44, 0.96), rgba(11, 18, 33, 0.94));
       border: 1px solid var(--card-border);
-      border-radius: 26px;
-      padding: 40px 32px;
+      border-radius: 24px;
+      padding: 36px 28px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
 
-    .badge {
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
       background: rgba(56, 189, 248, 0.14);
       border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #7dd3fc;
+      color: #bae6fd;
       font-size: 0.88rem;
       font-weight: 600;
-      margin-bottom: 18px;
     }
 
     h1 {
-      margin: 0 0 14px;
-      font-size: clamp(1.9rem, 4vw, 3rem);
+      margin: 0 0 12px;
+      font-size: clamp(1.85rem, 3.8vw, 2.85rem);
       line-height: 1.2;
       font-weight: 800;
     }
 
     .hero-lead {
-      margin: 0 0 28px;
+      margin: 0 0 24px;
       color: var(--muted);
-      font-size: 1.08rem;
-      max-width: 780px;
+      font-size: 1.06rem;
     }
 
     .cta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
-      align-items: center;
+      gap: 12px;
     }
 
     .btn-primary {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      justify-content: center;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #04101d;
       font-weight: 800;
       text-decoration: none;
-      padding: 14px 24px;
-      border-radius: 14px;
-      box-shadow: 0 10px 28px var(--accent-glow);
+      padding: 13px 22px;
+      border-radius: 13px;
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #16a34a;
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 13px 20px;
+      border-radius: 13px;
     }
 
     .btn-secondary {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(15, 23, 42, 0.9);
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.92);
       color: var(--text);
       border: 1px solid var(--card-border);
-      font-weight: 600;
+      font-weight: 700;
       text-decoration: none;
-      padding: 14px 20px;
-      border-radius: 14px;
+      padding: 13px 20px;
+      border-radius: 13px;
     }
 
-    section { margin-top: 44px; }
-    .section-head { margin-bottom: 20px; }
-    .section-head h2 { margin: 0 0 6px; font-size: clamp(1.45rem, 2.6vw, 2rem); }
+    .strict-box {
+      margin-top: 24px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .strict-box h2 {
+      margin: 0 0 10px;
+      color: #fde68a;
+      font-size: 1.35rem;
+    }
+
+    .strict-box p {
+      margin: 0;
+      color: var(--text);
+    }
+
+    section { margin-top: 38px; }
+    .section-head { margin-bottom: 16px; }
+    .section-head h2 { margin: 0 0 4px; font-size: clamp(1.35rem, 2.4vw, 1.85rem); }
     .section-head p { margin: 0; color: var(--muted); }
 
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
+      gap: 16px;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--card-border);
       border-radius: var(--radius);
-      padding: 22px;
+      padding: 20px;
     }
 
-    .card-tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      margin-bottom: 8px;
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+      color: #e0f2fe;
     }
 
-    .card h3 { margin: 0 0 8px; font-size: 1.15rem; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.96rem; }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
 
-    .summary-box {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(129, 140, 248, 0.1));
-      border: 1px solid rgba(56, 189, 248, 0.3);
+    .list-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
       border-radius: var(--radius);
-      padding: 26px;
+      padding: 22px 24px;
     }
+
+    .list-card ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    body[dir="rtl"] .list-card ul {
+      padding-left: 0;
+      padding-right: 20px;
+    }
+
+    .list-card li { margin-bottom: 10px; }
+    .list-card li:last-child { margin-bottom: 0; }
 
     .register-panel {
       background: var(--bg-elev);
       border: 1px solid var(--card-border);
       border-radius: 22px;
-      padding: 28px;
-    }
-
-    .register-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin: 16px 0 22px;
+      padding: 26px;
     }
 
     .form-frame-wrap {
+      margin-top: 16px;
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid var(--card-border);
@@ -260,26 +299,8 @@
     .form-frame-wrap iframe {
       display: block;
       width: 100%;
-      min-height: 760px;
+      min-height: 920px;
       border: 0;
-    }
-
-    .form-note { margin-top: 12px; font-size: 0.92rem; color: var(--muted); }
-
-    .tools-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .tool-pill {
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid var(--card-border);
-      color: var(--muted);
-      font-size: 0.9rem;
     }
 
     footer {
@@ -291,16 +312,26 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
+      align-items: center;
       gap: 14px;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
     }
 
-    footer a { color: var(--accent); text-decoration: none; }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
     footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 640px) {
+      .hero { padding: 26px 18px; }
+      .register-panel { padding: 18px; }
+    }
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
+  <a class="skip-link" href="#register">Register</a>
 
   <header class="topbar" role="banner">
     <div class="topbar-inner">
@@ -320,280 +351,335 @@
 
   <main id="main-content" tabindex="-1">
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="badge" id="hero-badge">TalkBack &amp; Screen Reader Friendly • Google Meet</div>
-      <h1 id="hero-title">Free AI Master Class for Blind Users</h1>
+      <div class="meta-pills">
+        <span class="pill" id="pill-date">27 दिसंबर • दोपहर 1:00 से 3:00 बजे तक</span>
+        <span class="pill" id="pill-seats">सीटें: कम से कम 10, ज़्यादा से ज़्यादा 50</span>
+        <span class="pill" id="pill-lang">भाषा: हिंदी (भारत, नेपाल, पाकिस्तान)</span>
+      </div>
+      <h1 id="hero-title">Free AI Master Class</h1>
       <p class="hero-lead" id="hero-lead"></p>
       <div class="cta-row">
-        <a class="btn-primary" href="#register" id="cta-register">Register Now</a>
-        <a class="btn-secondary" href="#syllabus" id="cta-syllabus">Explore Syllabus</a>
+        <a class="btn-primary" href="#register" id="btn-register">Register</a>
+        <a class="btn-whatsapp" href="https://wa.me/9779816622126" target="_blank" rel="noopener noreferrer" id="btn-whatsapp">WhatsApp: +977 9816622126</a>
+        <a class="btn-secondary" href="https://www.youtube.com/results?search_query=Mind+Tech+Official+World" target="_blank" rel="noopener noreferrer" id="btn-youtube">YouTube: Mind Tech Official World</a>
+      </div>
+
+      <div class="strict-box" role="region" aria-labelledby="strict-title">
+        <h2 id="strict-title">सख्त चेतावनी / ज़रूरी संदेश</h2>
+        <p id="strict-text"></p>
       </div>
     </section>
 
-    <section aria-labelledby="summary-heading">
+    <section aria-labelledby="summary-title">
       <div class="section-head">
-        <h2 id="summary-heading">Session Summary</h2>
+        <h2 id="summary-title">क्लास की पूरी जानकारी व रिसोर्सेस</h2>
         <p id="summary-sub"></p>
       </div>
-      <div class="summary-box">
-        <p id="summary-text"></p>
+      <div class="list-card">
+        <p id="summary-body" style="margin:0 0 12px;color:var(--text);"></p>
+        <p id="resources-body" style="margin:0;color:#7dd3fc;font-weight:600;"></p>
       </div>
     </section>
 
-    <section id="syllabus" aria-labelledby="syllabus-heading">
+    <section aria-labelledby="syllabus-title">
       <div class="section-head">
-        <h2 id="syllabus-heading">What You Will Learn</h2>
+        <h2 id="syllabus-title">क्या-क्या सिखाया जाएगा</h2>
         <p id="syllabus-sub"></p>
       </div>
       <div class="grid" id="syllabus-grid"></div>
     </section>
 
-    <section aria-labelledby="levels-heading">
+    <section aria-labelledby="req-title">
       <div class="section-head">
-        <h2 id="levels-heading">Participant Levels</h2>
-        <p id="levels-sub"></p>
+        <h2 id="req-title">ज़रूरी शर्तें (फ़ोन, इंटरनेट और सीटें)</h2>
+        <p id="req-sub"></p>
       </div>
-      <div class="grid" id="levels-grid"></div>
+      <div class="list-card">
+        <ul id="req-list"></ul>
+      </div>
     </section>
 
-    <section id="register" aria-labelledby="register-heading">
+    <section aria-labelledby="rules-title">
       <div class="section-head">
-        <h2 id="register-heading">Registration Form</h2>
+        <h2 id="rules-title">क्लास के नियम और अनुशासन</h2>
+        <p id="rules-sub"></p>
+      </div>
+      <div class="list-card">
+        <ul id="rules-list"></ul>
+      </div>
+    </section>
+
+    <section id="register" aria-labelledby="register-title">
+      <div class="section-head">
+        <h2 id="register-title">रजिस्ट्रेशन फ़ॉर्म</h2>
         <p id="register-sub"></p>
       </div>
       <div class="register-panel">
-        <div class="register-actions">
-          <a class="btn-primary" id="open-form-external" href="#register" rel="noopener noreferrer">Open Google Form in New Tab</a>
-          <a class="btn-secondary" href="./multi-tool/" id="open-multi-tool">Multi-Tool Dashboard</a>
+        <div class="cta-row">
+          <a class="btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfOLrFd_El0UKC7is-2DHd6K4yd9UEUO-vwlwGxtU9Yvg0utw/viewform?usp=sharing&ouid=105602158284970678817" target="_blank" rel="noopener noreferrer" id="btn-form-tab">Google Form खोलें</a>
+          <a class="btn-whatsapp" href="https://wa.me/9779816622126" target="_blank" rel="noopener noreferrer" id="btn-form-wa">WhatsApp पर संपर्क करें</a>
         </div>
         <div class="form-frame-wrap">
           <iframe
             id="google-form-iframe"
-            title="Free AI Master Class for Blind Users — Registration Form"
-            src="about:blank"
+            title="Free AI Master Class Registration Form"
+            src="https://docs.google.com/forms/d/e/1FAIpQLSfOLrFd_El0UKC7is-2DHd6K4yd9UEUO-vwlwGxtU9Yvg0utw/viewform?embedded=true"
             loading="lazy"
           ></iframe>
         </div>
-        <p class="form-note" id="form-note"></p>
-      </div>
-    </section>
-
-    <section aria-labelledby="ecosystem-heading">
-      <div class="section-head">
-        <h2 id="ecosystem-heading">Tools &amp; Projects</h2>
-        <p id="ecosystem-sub"></p>
-      </div>
-      <div class="tools-strip">
-        <span class="tool-pill">Lua &amp; AndroLua</span>
-        <span class="tool-pill">Piper TTS &amp; Sherpa-ONNX</span>
-        <span class="tool-pill">Kokoro &amp; ElevenLabs</span>
-        <span class="tool-pill">Google AI Studio</span>
-        <span class="tool-pill">GitHub Pages</span>
-        <span class="tool-pill">Archive Lens</span>
-        <span class="tool-pill">Advance Media Player</span>
       </div>
     </section>
   </main>
 
   <footer role="contentinfo">
-    <div id="footer-copy">Mind Tech Official World • Accessibility First AI Education</div>
-    <div>
-      <a href="#top">Top</a>
-      ·
+    <div>Mind Tech Official World</div>
+    <div class="cta-row">
+      <a href="https://wa.me/9779816622126" target="_blank" rel="noopener noreferrer">WhatsApp: +977 9816622126</a>
+      <a href="https://www.youtube.com/results?search_query=Mind+Tech+Official+World" target="_blank" rel="noopener noreferrer">YouTube</a>
       <a href="#register" id="footer-reg">Register</a>
     </div>
   </footer>
 
   <script>
-    const FORM_URL = "";
-
     const I18N = {
       hi: {
         dir: "ltr",
-        badge: "TalkBack और स्क्रीन रीडर फ्रेंडली • Google Meet",
-        title: "Free AI Master Class for Blind Users",
-        lead: "बिना कोडिंग के AI टूल्स को आसान और प्रैक्टिकल तरीके से सीखें — प्रॉम्प्टिंग, Text-to-Audio व वॉइस जनरेशन, नो-कोड वेबसाइट, Lua व AndroLua टूल्स, और GitHub व Google AI Studio वर्कफ़्लो।",
-        ctaRegister: "रजिस्टर करें",
-        ctaSyllabus: "सिलेबस देखें",
-        summaryHeading: "सत्र का सारांश (Summary)",
-        summarySub: "यह क्लास खास तौर पर ब्लाइंड यूज़र्स और शुरुआती लोगों के लिए है",
-        summaryText: "यह Google Meet पर होने वाला एक निःशुल्क ऑनलाइन सत्र है। इसमें आप बिना कोडिंग के सही प्रॉम्प्ट लिखना, AI से Text-to-Audio और आवाज़ें बनाना, नो-कोड वेबसाइट तैयार करना, Lua और AndroLua से काम के टूल्स बनाना, तथा GitHub और Google AI Studio पर प्रोजेक्ट्स संभालना सीखेंगे।",
-        syllabusHeading: "आप क्या सीखेंगे",
-        syllabusSub: "स्टेप-बाय-स्टेप प्रैक्टिकल मॉड्यूल",
+        pillDate: "27 दिसंबर • दोपहर 1:00 से 3:00 बजे तक",
+        pillSeats: "सीटें: कम से कम 10, ज़्यादा से ज़्यादा 50",
+        pillLang: "भाषा: हिंदी (भारत, नेपाल, पाकिस्तान)",
+        title: "Free AI Master Class",
+        lead: "यह क्लास पूरी तरह निःशुल्क है। इसमें हम आपको ज़ीरो से सिखाएंगे कि AI का सही इस्तेमाल कैसे करें, प्रॉम्प्ट कैसे बनाएं, बिना कोडिंग के वेबसाइट कैसे बनाएं और अपने काम के टूल्स कैसे तैयार करें।",
+        btnRegister: "Register",
+        btnWhatsapp: "WhatsApp: +977 9816622126",
+        btnYoutube: "YouTube: Mind Tech Official World",
+        btnFormTab: "Google Form खोलें",
+        btnFormWa: "WhatsApp पर संपर्क करें",
+        footerReg: "Register",
+        strictTitle: "सख्त चेतावनी / ज़रूरी संदेश",
+        strictText: "यह क्लास फ्री है, लेकिन सिर्फ़ उन्हीं लोगों के लिए है जो सच में ज़िंदगी में कुछ करना और सीखना चाहते हैं। अगर आप सिर्फ़ टाइमपास या एंटरटेनमेंट के लिए आ रहे हैं, तो यह क्लास आपके लिए नहीं है। अगर आप पहले से एडवांस यूज़र हैं, तो भी यह क्लास आपके लिए नहीं है—यह एकदम बेसिक से बेसिक यूज़र्स के लिए है। क्लास हिंदी में होगी; भारत, नेपाल और पाकिस्तान के लोग ज्वाइन कर सकते हैं, लेकिन आपको हिंदी, उर्दू या नेपाली में से कम से कम एक भाषा की अच्छी समझ होनी चाहिए।",
+        summaryTitle: "क्लास की पूरी जानकारी व रिसोर्सेस",
+        summarySub: "27 दिसंबर • दोपहर 1:00 से 3:00 बजे तक",
+        summaryBody: "इस लाइव क्लास में हम थ्योरी के बजाय प्रैक्टिकल तरीके से सिखाएंगे—कैसे प्रॉपर प्रॉम्प्ट लिखें, कौन-से AI टूल्स सबसे काम के हैं, और कैसे स्टेप-बाय-स्टेप खुद के प्रोजेक्ट व टूल्स बनाएं।",
+        resourcesBody: "क्लास में इस्तेमाल होने वाले सभी सोर्स, रिसोर्सेस, वेबसाइट्स, टूल्स, एप्लिकेशन या अकाउंट से जुड़ी जानकारी आप सबको प्रोवाइड कराई जाएगी—शर्त यह है कि आप मन लगाकर सीखें और नियमों का पालन करें।",
+        syllabusTitle: "क्या-क्या सिखाया जाएगा",
+        syllabusSub: "पूरी प्रैक्टिकल ट्रेनिंग",
         modules: [
-          { tag: "01 • Prompting", title: "प्रॉपर प्रॉम्प्ट इंजीनियरिंग", desc: "AI को साफ़ और सटीक निर्देश देकर सही आउटपुट, कोड और आइडिया कैसे लें।" },
-          { tag: "02 • Voice AI", title: "Text-to-Audio और वॉइस जनरेशन", desc: "टेक्स्ट से नेचुरल आवाज़ें और ऑडियो तैयार करने के आसान तरीके।" },
-          { tag: "03 • Web", title: "बिना कोडिंग के वेबसाइट बनाना", desc: "AI की मदद से तेज़, साफ़ और एक्सेसिबल वेबसाइट डिज़ाइन व पब्लिश करना।" },
-          { tag: "04 • Tools", title: "Lua और AndroLua से टूल बनाना", desc: "AI से कोड जनरेट करके Android पर काम के यूटिलिटी टूल्स बनाना।" },
-          { tag: "05 • Workflow", title: "GitHub और Google AI Studio", desc: "रिपॉजिटरी, होस्टिंग और AI वर्कस्पेस को व्यवस्थित तरीके से चलाना।" }
+          { title: "प्रॉम्प्ट बनाना व AI का सही इस्तेमाल", desc: "सही प्रॉम्प्ट कैसे लिखें और रोज़मर्रा के कामों के लिए सबसे उपयोगी AI टूल्स कैसे चुनें।" },
+          { title: "ChatGPT, Claude, Gemini, Google AI Studio व DeepSeek", desc: "इन सभी AI मॉडल्स का प्रैक्टिकल इस्तेमाल, तुलना और सही काम के लिए सही मॉडल चुनना।" },
+          { title: "बिना कोडिंग के फ़्री वेबसाइट व GitHub होस्टिंग", desc: "बिना कोड के लाइफटाइम फ़्री वेबसाइट बनाना और GitHub पर होस्ट करना।" },
+          { title: "Jieshuo स्क्रीन रीडर में AI से कोड व टूल्स/एक्सटेंशन", desc: "Jieshuo स्क्रीन रीडर में AI की मदद से कोड लिखवाना और फ़्री टूल्स व एक्सटेंशन बनाना।" },
+          { title: "AI से म्यूज़िक, सॉन्ग, Text-to-Audio, इमेज व वीडियो", desc: "AI से गाने/म्यूज़िक, टेक्स्ट-टू-ऑडियो, इमेज और वीडियो जनरेट करने के तरीके।" }
         ],
-        levelsHeading: "लेवल विकल्प",
-        levelsSub: "फ़ॉर्म में यही तीन स्तर उपलब्ध रहेंगे",
-        levels: [
-          { tag: "Level 1", title: "Zero Knowledge", desc: "कोडिंग या AI के बारे में कुछ भी नहीं पता — बिल्कुल शुरुआत से।" },
-          { tag: "Level 2", title: "Basic", desc: "फ़ोन/कंप्यूटर और इंटरनेट की सामान्य जानकारी है।" },
-          { tag: "Level 3", title: "Slightly Above Basic", desc: "AI टूल्स का थोड़ा अनुभव है और इसे बेहतर बनाना चाहते हैं।" }
+        reqTitle: "ज़रूरी शर्तें (फ़ोन, इंटरनेट और सीटें)",
+        reqSub: "फ़ॉर्म भरने से पहले जांच लें",
+        reqs: [
+          "कम से कम 4GB RAM वाला अच्छा Android फ़ोन और तेज़, स्थिर इंटरनेट कनेक्शन ज़रूरी है।",
+          "सिर्फ़ लैपटॉप या कंप्यूटर से काम नहीं चलेगा—मोबाइल और मोबाइल इंटरनेट अनिवार्य है। संभव हो तो साथ में दूसरा फ़ोन या कंप्यूटर भी रखें ताकि सीखना और आसान हो।",
+          "शांत जगह पर बैठें जहाँ बैकग्राउंड में शोर-शराबा न हो।",
+          "सीटें सीमित हैं: कम से कम 10 लोग होने पर ही क्लास होगी, और 50 से ज़्यादा लोग होने पर क्लास नहीं की जाएगी। जल्द से जल्द रजिस्ट्रेशन करें।"
         ],
-        registerHeading: "रजिस्ट्रेशन फ़ॉर्म",
-        registerSub: "नीचे दिए गए फ़ॉर्म को भरकर अपनी सीट सुरक्षित करें",
-        openExternal: "नए टैब में Google Form खोलें",
-        openTool: "Multi-Tool Dashboard",
-        formNote: "नोट: FORM_URL में अपना पब्लिश्ड Google Form embed लिंक डालें ताकि फ़ॉर्म सीधे यहीं लोड हो।",
-        ecosystemHeading: "टूल्स और प्रोजेक्ट्स",
-        ecosystemSub: "Mind Tech Official World इकोसिस्टम",
-        footerCopy: "Mind Tech Official World • एक्सेसिबिलिटी-फर्स्ट AI शिक्षा",
-        footerReg: "रजिस्टर"
+        rulesTitle: "क्लास के नियम और अनुशासन",
+        rulesSub: "इन नियमों से सहमत हों तभी फ़ॉर्म भरें",
+        rules: [
+          "पूरे समय अपना माइक्रोफ़ोन म्यूट रखें; बिना अनुमति या बिना सवाल-जवाब के समय में बीच में न बोलें।",
+          "क्लास के बीच में हर 5–10 मिनट पर हम सवाल पूछेंगे—अपना सवाल उसी समय पूछें। ज़रूरत होने पर एक समय में सिर्फ़ एक ही व्यक्ति बोले और बार-बार फ़ालतू सवाल न पूछे।",
+          "फ़ॉर्म में सही और साफ़ जानकारी दें; समझने में दिक्कत हो तो एडमिन से सीधे संपर्क करें।",
+          "क्लास शुरू होने के बाद बीच में छोड़कर न जाएं—दिल और मेहनत से पूरा सीखें।"
+        ],
+        registerTitle: "रजिस्ट्रेशन फ़ॉर्म",
+        registerSub: "नियमों से सहमत होने के बाद ही नीचे दिए गए फ़ॉर्म को भरें"
       },
       en: {
         dir: "ltr",
-        badge: "TalkBack & Screen Reader Friendly • Google Meet",
-        title: "Free AI Master Class for Blind Users",
-        lead: "Learn practical AI workflows with zero coding background: prompting, text-to-audio & voice generation, no-code websites, Lua & AndroLua tools, and GitHub + Google AI Studio workflows.",
-        ctaRegister: "Register Now",
-        ctaSyllabus: "Explore Syllabus",
-        summaryHeading: "Session Summary",
-        summarySub: "Built for blind users and complete beginners",
-        summaryText: "An online Google Meet master class covering clear prompting, text-to-audio and voice synthesis, building no-code websites with AI, creating utility tools with Lua and AndroLua, and managing projects on GitHub and Google AI Studio.",
-        syllabusHeading: "What You Will Learn",
-        syllabusSub: "Practical, screen-reader-friendly modules",
+        pillDate: "27 December • 1:00 PM – 3:00 PM",
+        pillSeats: "Seats: Min 10, Max 50",
+        pillLang: "Medium: Hindi (India, Nepal, Pakistan)",
+        title: "Free AI Master Class",
+        lead: "This master class is completely free. We will teach from scratch how to use AI properly, craft prompts, build no-code websites, and create practical tools.",
+        btnRegister: "Register",
+        btnWhatsapp: "WhatsApp: +977 9816622126",
+        btnYoutube: "YouTube: Mind Tech Official World",
+        btnFormTab: "Open Google Form",
+        btnFormWa: "Contact on WhatsApp",
+        footerReg: "Register",
+        strictTitle: "Strict Notice",
+        strictText: "This class is free, but only for people who genuinely want to build something in life and learn seriously. If you are joining only for entertainment, this class is not for you. If you are already an advanced user, this is also not for you—it is strictly for basic beginners. The class will be in Hindi; participants from India, Nepal, and Pakistan can join, provided you understand at least one of Hindi, Urdu, or Nepali well.",
+        summaryTitle: "Class Summary & Resources",
+        summarySub: "27 December • 1:00 PM – 3:00 PM",
+        summaryBody: "This live class focuses on practical, step-by-step execution: writing effective prompts, picking useful AI models, and building real tools and sites.",
+        resourcesBody: "All sources, resources, websites, tools, applications, or account guidance used in the class will be provided to participants who attend sincerely and follow the rules.",
+        syllabusTitle: "What We Will Teach",
+        syllabusSub: "Hands-on curriculum",
         modules: [
-          { tag: "01 • Prompting", title: "Effective Prompting", desc: "Write structured prompts so AI delivers accurate results, drafts, and code." },
-          { tag: "02 • Voice AI", title: "Text-to-Audio & Voices", desc: "Generate speech and audio assets using modern TTS workflows." },
-          { tag: "03 • Web", title: "No-Code Websites", desc: "Create and publish clean, accessible web pages with AI assistance." },
-          { tag: "04 • Tools", title: "Lua & AndroLua Tools", desc: "Build practical Android utilities using AI-assisted Lua scripts." },
-          { tag: "05 • Workflow", title: "GitHub & Google AI Studio", desc: "Host sites, organize repositories, and iterate in AI Studio." }
+          { title: "Prompting & Practical AI Usage", desc: "How to write clear prompts and choose the most useful AI tools for daily work." },
+          { title: "ChatGPT, Claude, Gemini, Google AI Studio & DeepSeek", desc: "Practical workflows and choosing the right model for each task." },
+          { title: "Free No-Code Websites & GitHub Hosting", desc: "Build lifetime free no-code websites and host them on GitHub." },
+          { title: "Jieshuo Screen Reader AI Coding & Tools", desc: "Generate code with AI in Jieshuo and create free tools and extensions." },
+          { title: "AI Music, Songs, Text-to-Audio, Images & Video", desc: "Create songs/music, text-to-audio, images, and videos using AI." }
         ],
-        levelsHeading: "Participant Levels",
-        levelsSub: "Matching the three registration tiers",
-        levels: [
-          { tag: "Level 1", title: "Zero Knowledge", desc: "No prior coding or AI background; starting from scratch." },
-          { tag: "Level 2", title: "Basic", desc: "Comfortable with basic device and internet navigation." },
-          { tag: "Level 3", title: "Slightly Above Basic", desc: "Some hands-on AI usage looking to sharpen workflows." }
+        reqTitle: "Requirements (Device, Internet & Seats)",
+        reqSub: "Check before registering",
+        reqs: [
+          "A good Android phone with at least 4GB RAM and reliable internet is mandatory.",
+          "A laptop or PC alone is not enough—a mobile device with internet is required. Having a second phone or computer is optional but helpful.",
+          "Sit in a quiet environment with minimal background noise.",
+          "Seats are limited: minimum 10 participants required to run the class, and maximum 50 (if over 50, the class will not proceed). Register early."
         ],
-        registerHeading: "Registration Form",
-        registerSub: "Complete the embedded form below or open it directly",
-        openExternal: "Open Google Form in New Tab",
-        openTool: "Multi-Tool Dashboard",
-        formNote: "Note: Set FORM_URL in index.html to your published Google Form embed URL.",
-        ecosystemHeading: "Tools & Projects",
-        ecosystemSub: "Mind Tech Official World Ecosystem",
-        footerCopy: "Mind Tech Official World • Accessibility-First AI Education",
-        footerReg: "Register"
+        rulesTitle: "Class Rules & Discipline",
+        rulesSub: "Submit the form only if you agree",
+        rules: [
+          "Keep your microphone muted unless invited or during Q&A.",
+          "We will ask questions every 5–10 minutes; only one person should speak at a time and avoid unnecessary repeated questions.",
+          "Provide accurate details in the form; contact the admin if you need help.",
+          "Do not leave mid-session—stay focused and committed."
+        ],
+        registerTitle: "Registration Form",
+        registerSub: "Complete the form below after accepting all rules"
       },
       ur: {
         dir: "rtl",
-        badge: "اسکرین ریڈر کے موافق • Google Meet",
-        title: "Free AI Master Class for Blind Users",
-        lead: "بغیر کوڈنگ کے AI ٹولز سیکھیں: پرامپٹنگ، ٹیکسٹ ٹو آڈیو اور آوازیں، نو کوڈ ویب سائٹس، Lua اور AndroLua ٹولز، اور GitHub و Google AI Studio ورک فلو۔",
-        ctaRegister: "رجسٹر کریں",
-        ctaSyllabus: "سلیبس دیکھیں",
-        summaryHeading: "سیشن کا خلاصہ",
-        summarySub: "نابینا صارفین اور مبتدی افراد کے لیے",
-        summaryText: "یہ Google Meet پر ایک مفت آن لائن ماسٹر کلاس ہے جس میں واضح پرامپٹنگ، ٹیکسٹ ٹو آڈیو، بغیر کوڈنگ ویب سائٹ سازی، Lua اور AndroLua سے ٹولز بنانا، اور GitHub و Google AI Studio کا استعمال سکھایا جائے گا۔",
-        syllabusHeading: "آپ کیا سیکھیں گے",
-        syllabusSub: "عملی اور قابل رسائی ماڈیولز",
+        pillDate: "27 دسمبر • دوپہر 1:00 سے 3:00 بجے تک",
+        pillSeats: "نشستیں: کم از کم 10، زیادہ سے زیادہ 50",
+        pillLang: "زبان: ہندی (بھارت، نیپال، پاکستان)",
+        title: "Free AI Master Class",
+        lead: "یہ کلاس بالکل مفت ہے۔ اس میں ہم شروع سے سکھائیں گے کہ AI کا درست استعمال کیسے کریں، پرامپٹس کیسے بنائیں، بغیر کوڈنگ ویب سائٹ کیسے بنائیں اور ٹولز کیسے تیار کریں۔",
+        btnRegister: "Register",
+        btnWhatsapp: "WhatsApp: +977 9816622126",
+        btnYoutube: "YouTube: Mind Tech Official World",
+        btnFormTab: "Google Form کھولیں",
+        btnFormWa: "WhatsApp پر رابطہ کریں",
+        footerReg: "Register",
+        strictTitle: "سخت تنبیہ / ضروری پیغام",
+        strictText: "یہ کلاس مفت ہے مگر صرف ان لوگوں کے لیے ہے جو واقعی زندگی میں کچھ کرنا اور سیکھنا چاہتے ہیں۔ اگر آپ صرف تفریح کے لیے آ رہے ہیں تو یہ کلاس آپ کے لیے نہیں ہے۔ اگر آپ پہلے سے ایڈوانس یوزر ہیں تب بھی یہ کلاس آپ کے لیے نہیں ہے—یہ بالکل بنیادی صارفین کے لیے ہے۔ کلاس ہندی میں ہوگی؛ بھارت، نیپال اور پاکستان کے لوگ شامل ہو سکتے ہیں بشرطیکہ آپ ہندی، اردو یا نیپالی میں سے کم از کم ایک زبان اچھی طرح سمجھتے ہوں۔",
+        summaryTitle: "کلاس کا خلاصہ اور وسائل",
+        summarySub: "27 دسمبر • دوپہر 1:00 سے 3:00 بجے تک",
+        summaryBody: "اس لائیو سیشن میں عملی طور پر پرامپٹ لکھنا، مفید AI ماڈلز کا انتخاب، اور ٹولز و ویب سائٹس بنانا سکھایا جائے گا۔",
+        resourcesBody: "کلاس میں استعمال ہونے والے تمام سورسز، ریسورسز، ویب سائٹس، ٹولز، ایپلیکیشنز یا اکاؤنٹ رہنمائی فراہم کی جائے گی بشرطیکہ آپ قواعد پر عمل کریں۔",
+        syllabusTitle: "کیا سکھایا جائے گا",
+        syllabusSub: "عملی تربیت",
         modules: [
-          { tag: "01 • Prompting", title: "بہتر پرامپٹنگ", desc: "AI کو درست ہدایات دے کر مطلوبہ نتائج حاصل کرنا۔" },
-          { tag: "02 • Voice AI", title: "ٹیکسٹ ٹو آڈیو اور آوازیں", desc: "تحریر سے قدرتی آواز اور آڈیو تیار کرنا۔" },
-          { tag: "03 • Web", title: "نو کوڈ ویب سائٹس", desc: "AI کی مدد سے ویب صفحات بنانا اور شائع کرنا۔" },
-          { tag: "04 • Tools", title: "Lua اور AndroLua ٹولز", desc: "AI کے ذریعے Android کے لیے مفید ٹولز تیار کرنا۔" },
-          { tag: "05 • Workflow", title: "GitHub اور Google AI Studio", desc: "پروجیکٹس اور ہوسٹنگ کو منظم رکھنا۔" }
+          { title: "پرامپٹنگ اور AI کا درست استعمال", desc: "درست پرامپٹ لکھنے اور روزمرہ کاموں کے لیے مفید AI ٹولز منتخب کرنے کا طریقہ۔" },
+          { title: "ChatGPT، Claude، Gemini، Google AI Studio اور DeepSeek", desc: "ان ماڈلز کا عملی استعمال اور درست کام کے لیے انتخاب۔" },
+          { title: "بغیر کوڈنگ مفت ویب سائٹس اور GitHub ہوسٹنگ", desc: "لائف ٹائم مفت ویب سائٹ بنانا اور GitHub پر ہوسٹ کرنا۔" },
+          { title: "Jieshuo اسکرین ریڈر میں AI کوڈنگ اور ٹولز", desc: "Jieshuo میں AI سے کوڈ لکھوانا اور مفت ٹولز/ایکسٹینشن بنانا۔" },
+          { title: "AI میوزک، گانے، Text-to-Audio، تصاویر اور ویڈیو", desc: "AI کے ذریعے آڈیو، گانے، تصاویر اور ویڈیو تیار کرنا۔" }
         ],
-        levelsHeading: "شرکاء کی سطحیں",
-        levelsSub: "فارم کے تین بنیادی درجے",
-        levels: [
-          { tag: "Level 1", title: "Zero Knowledge", desc: "کوڈنگ یا AI کا کوئی علم نہیں، بالکل ابتدا سے۔" },
-          { tag: "Level 2", title: "Basic", desc: "ڈیوائس اور انٹرنیٹ کے بنیادی استعمال سے واقف۔" },
-          { tag: "Level 3", title: "Slightly Above Basic", desc: "AI ٹولز کا تھوڑا تجربہ اور مزید بہتری کے خواہشمند۔" }
+        reqTitle: "ضروری شرائط (فون، انٹرنیٹ اور نشستیں)",
+        reqSub: "فارم بھرنے سے پہلے پڑھ لیں",
+        reqs: [
+          "کم از کم 4GB RAM والا اچھا Android فون اور مستحکم انٹرنیٹ لازمی ہے۔",
+          "صرف لیپ ٹاپ یا کمپیوٹر کافی نہیں؛ موبائل اور انٹرنیٹ ضروری ہے۔ دوسرا فون یا کمپیوٹر ہو تو بہتر ہے۔",
+          "پرسکون جگہ پر بیٹھیں جہاں شور نہ ہو۔",
+          "نشستیں محدود ہیں: کم از کم 10 افراد پر کلاس ہوگی اور 50 سے زائد ہونے پر نہیں ہوگی۔ جلد رجسٹریشن کریں۔"
         ],
-        registerHeading: "رجسٹریشن فارم",
-        registerSub: "نیچے دیے گئے فارم کے ذریعے رجسٹریشن مکمل کریں",
-        openExternal: "نئے ٹیب میں Google Form کھولیں",
-        openTool: "Multi-Tool Dashboard",
-        formNote: "نوٹ: FORM_URL میں اپنا Google Form embed لنک شامل کریں۔",
-        ecosystemHeading: "ٹولز اور پروجیکٹس",
-        ecosystemSub: "Mind Tech Official World ایکو سسٹم",
-        footerCopy: "Mind Tech Official World • قابل رسائی AI تعلیم",
-        footerReg: "رجسٹر"
+        rulesTitle: "کلاس کے قواعد و ضوابط",
+        rulesSub: "اتفاق ہو تو ہی فارم بھریں",
+        rules: [
+          "مائیکروفون میوٹ رکھیں؛ اجازت یا سوال و جواب کے وقت کے علاوہ نہ بولیں۔",
+          "ہر 5–10 منٹ بعد سوالات ہوں گے؛ باری باری صرف ایک شخص بولے اور غیر ضروری سوالات سے گریز کریں۔",
+          "فارم میں درست معلومات دیں؛ ضرورت ہو تو ایڈمن سے رابطہ کریں۔",
+          "کلاس کے درمیان نہ چھوڑیں اور پوری توجہ سے سیکھیں۔"
+        ],
+        registerTitle: "رجسٹریشن فارم",
+        registerSub: "قواعد سے متفق ہونے کے بعد نیچے فارم پُر کریں"
       },
       ne: {
         dir: "ltr",
-        badge: "स्क्रिन रिडर मैत्री • Google Meet",
-        title: "Free AI Master Class for Blind Users",
-        lead: "कोडिङ बिना नै AI टूल्स सरल र व्यावहारिक तरिकाले सिक्नुहोस् — प्रम्प्टिङ, Text-to-Audio र आवाज निर्माण, नो-कोड वेबसाइट, Lua तथा AndroLua टूल्स, र GitHub र Google AI Studio कार्यप्रवाह।",
-        ctaRegister: "दर्ता गर्नुहोस्",
-        ctaSyllabus: "पाठ्यक्रम हेर्नुहोस्",
-        summaryHeading: "सत्रको सारांश",
-        summarySub: "दृष्टिविहीन प्रयोगकर्ता र सुरुवातीहरूका लागि",
-        summaryText: "यो Google Meet मा हुने निःशुल्क अनलाइन सत्र हो। यसमा प्रम्प्ट लेखन, Text-to-Audio, नो-कोड वेबसाइट निर्माण, Lua र AndroLua बाट टूल्स बनाउने तरिका, तथा GitHub र Google AI Studio व्यवस्थापन सिकाइनेछ।",
-        syllabusHeading: "तपाईं के सिक्नुहुनेछ",
-        syllabusSub: "व्यावहारिक मोड्युलहरू",
+        pillDate: "२७ डिसेम्बर • दिउँसो १:०० देखि ३:०० बजेसम्म",
+        pillSeats: "सिट: कम्तीमा १०, बढीमा ५०",
+        pillLang: "माध्यम: हिन्दी (भारत, नेपाल, पाकिस्तान)",
+        title: "Free AI Master Class",
+        lead: "यो क्लास पूर्ण रूपमा निःशुल्क छ। यसमा हामी सुरुदेखि AI को सही प्रयोग, प्रम्प्ट निर्माण, कोडिङ बिना वेबसाइट र उपयोगी टूल्स बनाउन सिकाउनेछौँ।",
+        btnRegister: "Register",
+        btnWhatsapp: "WhatsApp: +977 9816622126",
+        btnYoutube: "YouTube: Mind Tech Official World",
+        btnFormTab: "Google Form खोल्नुहोस्",
+        btnFormWa: "WhatsApp मा सम्पर्क गर्नुहोस्",
+        footerReg: "Register",
+        strictTitle: "कडा सूचना / अनिवार्य सन्देश",
+        strictText: "यो क्लास निःशुल्क छ, तर जीवनमा साँच्चै केही गर्न र सिक्न चाहनेहरूका लागि मात्र हो। मनोरञ्जनका लागि मात्र जोइन गर्ने हो भने यो क्लास तपाईंको लागि होइन। पहिले नै एडभान्स हुनुहुन्छ भने पनि यो क्लास तपाईंको लागि होइन—यो आधारभूत प्रयोगकर्ताका लागि हो। क्लास हिन्दीमा हुनेछ; भारत, नेपाल र पाकिस्तानका सहभागीले हिन्दी, उर्दू वा नेपालीमध्ये कम्तीमा एक भाषा राम्रोसँग बुझ्नुपर्छ।",
+        summaryTitle: "क्लासको विवरण र स्रोतहरू",
+        summarySub: "२७ डिसेम्बर • दिउँसो १:०० देखि ३:०० बजेसम्म",
+        summaryBody: "यो लाइभ सत्रमा प्रयोगात्मक रूपमा प्रम्प्ट लेखन, उपयोगी AI मोडेल छनोट, र टूल्स तथा वेबसाइट निर्माण सिकाइनेछ।",
+        resourcesBody: "क्लासमा प्रयोग हुने सबै स्रोत, रिसोर्स, वेबसाइट, टूल्स, एप वा खाता मार्गदर्शन नियम पालना गर्ने सहभागीलाई उपलब्ध गराइनेछ।",
+        syllabusTitle: "के-के सिकाइनेछ",
+        syllabusSub: "व्यावहारिक तालिम",
         modules: [
-          { tag: "01 • Prompting", title: "प्रभावकारी प्रम्प्टिङ", desc: "AI बाट सटीक नतिजा निकाल्न स्पष्ट निर्देशन दिने तरिका।" },
-          { tag: "02 • Voice AI", title: "Text-to-Audio र आवाज", desc: "टेक्स्टबाट अडियो र आवाज तयार गर्ने अभ्यास।" },
-          { tag: "03 • Web", title: "नो-कोड वेबसाइट", desc: "AI को सहायताले वेबसाइट बनाउने र प्रकाशन गर्ने।" },
-          { tag: "04 • Tools", title: "Lua र AndroLua टूल्स", desc: "AI को मद्दतले Android का लागि उपयोगी टूल्स बनाउने।" },
-          { tag: "05 • Workflow", title: "GitHub र Google AI Studio", desc: "प्रोजेक्ट र होस्टिङ व्यवस्थित गर्ने तरिका।" }
+          { title: "प्रम्प्ट र AI को सही प्रयोग", desc: "स्पष्ट प्रम्प्ट लेख्ने र दैनिक कामका लागि उपयोगी AI टूल्स छान्ने तरिका।" },
+          { title: "ChatGPT, Claude, Gemini, Google AI Studio र DeepSeek", desc: "यी मोडेलहरूको व्यावहारिक प्रयोग र सही छनोट।" },
+          { title: "कोडिङ बिना निःशुल्क वेबसाइट र GitHub होस्टिङ", desc: "लाइफटाइम निःशुल्क वेबसाइट बनाउने र GitHub मा होस्ट गर्ने।" },
+          { title: "Jieshuo स्क्रिन रिडरमा AI कोडिङ र टूल्स", desc: "Jieshuo मा AI बाट कोड लेख्ने र निःशुल्क टूल्स/एक्सटेन्सन बनाउने।" },
+          { title: "AI म्युजिक, गीत, Text-to-Audio, तस्बिर र भिडियो", desc: "AI बाट अडियो, गीत, तस्बिर र भिडियो तयार गर्ने तरिका।" }
         ],
-        levelsHeading: "सहभागी स्तरहरू",
-        levelsSub: "फारममा रहने तीन स्तरहरू",
-        levels: [
-          { tag: "Level 1", title: "Zero Knowledge", desc: "कोडिङ वा AI को अनुभव शून्य — सुरुदेखि।" },
-          { tag: "Level 2", title: "Basic", desc: "डिभाइस र इन्टरनेटको आधारभूत ज्ञान भएको।" },
-          { tag: "Level 3", title: "Slightly Above Basic", desc: "AI टूल्सको सामान्य अनुभव र थप निपुणता चाहने।" }
+        reqTitle: "आवश्यकताहरू (फोन, इन्टरनेट र सिट)",
+        reqSub: "फारम भर्नुअघि जाँच्नुहोस्",
+        reqs: [
+          "कम्तीमा 4GB RAM भएको राम्रो Android फोन र स्थिर इन्टरनेट अनिवार्य छ।",
+          "ल्यापटप वा कम्प्युटर मात्र भएर पुग्दैन; मोबाइल र इन्टरनेट चाहिन्छ। दोस्रो फोन वा कम्प्युटर भए अझ सहज हुन्छ।",
+          "शान्त ठाउँमा बस्नुहोस् जहाँ हल्ला नहोस्।",
+          "सिट सीमित छ: कम्तीमा १० जना भए मात्र क्लास हुनेछ, ५० भन्दा बढी भए हुने छैन। छिटो दर्ता गर्नुहोस्।"
         ],
-        registerHeading: "दर्ता फारम",
-        registerSub: "तलको फारम भरेर दर्ता पूरा गर्नुहोस्",
-        openExternal: "नयाँ ट्याबमा Google Form खोल्नुहोस्",
-        openTool: "Multi-Tool Dashboard",
-        formNote: "नोट: FORM_URL मा आफ्नो Google Form embed लिंक राख्नुहोस्।",
-        ecosystemHeading: "टूल्स र प्रोजेक्टहरू",
-        ecosystemSub: "Mind Tech Official World इकोसिस्टम",
-        footerCopy: "Mind Tech Official World • पहुँचयोग्य AI शिक्षा",
-        footerReg: "दर्ता"
+        rulesTitle: "क्लासका नियम र अनुशासन",
+        rulesSub: "सहमति भए मात्र फारम भर्नुहोस्",
+        rules: [
+          "माइक्रोफोन म्युट राख्नुहोस्; अनुमति वा प्रश्नोत्तर बाहेक बीचमा नबोल्नुहोस्।",
+          "हरेक ५–१० मिनेटमा प्रश्न सोधिनेछ; एक पटकमा एक जना मात्र बोल्नुहोस् र अनावश्यक प्रश्न नगर्नुहोस्।",
+          "फारममा सही विवरण दिनुहोस्; समस्या भए एडमिनसँग सम्पर्क गर्नुहोस्।",
+          "क्लास बीचमै नछोड्नुहोस् र लगनका साथ सिक्नुहोस्।"
+        ],
+        registerTitle: "दर्ता फारम",
+        registerSub: "नियम स्वीकार गरेपछि तलको फारम भर्नुहोस्"
       }
     };
 
-    function renderCards(containerId, items) {
-      const el = document.getElementById(containerId);
-      el.innerHTML = items.map(item => `
+    function renderCards(id, items) {
+      document.getElementById(id).innerHTML = items.map(item => `
         <article class="card">
-          <span class="card-tag">${item.tag}</span>
           <h3>${item.title}</h3>
           <p>${item.desc}</p>
         </article>
       `).join("");
     }
 
+    function renderList(id, items) {
+      document.getElementById(id).innerHTML = items.map(text => `<li>${text}</li>`).join("");
+    }
+
     function setLanguage(lang) {
-      const data = I18N[lang] || I18N.hi;
+      const d = I18N[lang] || I18N.hi;
       document.documentElement.lang = lang;
-      document.documentElement.dir = data.dir;
-      document.body.dir = data.dir;
+      document.documentElement.dir = d.dir;
+      document.body.dir = d.dir;
 
-      document.getElementById("hero-badge").textContent = data.badge;
-      document.getElementById("hero-title").textContent = data.title;
-      document.getElementById("hero-lead").textContent = data.lead;
-      document.getElementById("cta-register").textContent = data.ctaRegister;
-      document.getElementById("cta-syllabus").textContent = data.ctaSyllabus;
-      document.getElementById("summary-heading").textContent = data.summaryHeading;
-      document.getElementById("summary-sub").textContent = data.summarySub;
-      document.getElementById("summary-text").textContent = data.summaryText;
-      document.getElementById("syllabus-heading").textContent = data.syllabusHeading;
-      document.getElementById("syllabus-sub").textContent = data.syllabusSub;
-      document.getElementById("levels-heading").textContent = data.levelsHeading;
-      document.getElementById("levels-sub").textContent = data.levelsSub;
-      document.getElementById("register-heading").textContent = data.registerHeading;
-      document.getElementById("register-sub").textContent = data.registerSub;
-      document.getElementById("open-form-external").textContent = data.openExternal;
-      document.getElementById("open-multi-tool").textContent = data.openTool;
-      document.getElementById("form-note").textContent = data.formNote;
-      document.getElementById("ecosystem-heading").textContent = data.ecosystemHeading;
-      document.getElementById("ecosystem-sub").textContent = data.ecosystemSub;
-      document.getElementById("footer-copy").textContent = data.footerCopy;
-      document.getElementById("footer-reg").textContent = data.footerReg;
+      document.getElementById("pill-date").textContent = d.pillDate;
+      document.getElementById("pill-seats").textContent = d.pillSeats;
+      document.getElementById("pill-lang").textContent = d.pillLang;
+      document.getElementById("hero-title").textContent = d.title;
+      document.getElementById("hero-lead").textContent = d.lead;
+      document.getElementById("btn-register").textContent = d.btnRegister;
+      document.getElementById("btn-whatsapp").textContent = d.btnWhatsapp;
+      document.getElementById("btn-youtube").textContent = d.btnYoutube;
+      document.getElementById("btn-form-tab").textContent = d.btnFormTab;
+      document.getElementById("btn-form-wa").textContent = d.btnFormWa;
+      document.getElementById("footer-reg").textContent = d.footerReg;
+      document.getElementById("strict-title").textContent = d.strictTitle;
+      document.getElementById("strict-text").textContent = d.strictText;
+      document.getElementById("summary-title").textContent = d.summaryTitle;
+      document.getElementById("summary-sub").textContent = d.summarySub;
+      document.getElementById("summary-body").textContent = d.summaryBody;
+      document.getElementById("resources-body").textContent = d.resourcesBody;
+      document.getElementById("syllabus-title").textContent = d.syllabusTitle;
+      document.getElementById("syllabus-sub").textContent = d.syllabusSub;
+      document.getElementById("req-title").textContent = d.reqTitle;
+      document.getElementById("req-sub").textContent = d.reqSub;
+      document.getElementById("rules-title").textContent = d.rulesTitle;
+      document.getElementById("rules-sub").textContent = d.rulesSub;
+      document.getElementById("register-title").textContent = d.registerTitle;
+      document.getElementById("register-sub").textContent = d.registerSub;
 
-      renderCards("syllabus-grid", data.modules);
-      renderCards("levels-grid", data.levels);
+      renderCards("syllabus-grid", d.modules);
+      renderList("req-list", d.reqs);
+      renderList("rules-list", d.rules);
 
       document.querySelectorAll(".lang-btn").forEach(btn => {
         btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
@@ -603,25 +689,6 @@
     document.querySelectorAll(".lang-btn").forEach(btn => {
       btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
     });
-
-    const iframe = document.getElementById("google-form-iframe");
-    const extLink = document.getElementById("open-form-external");
-    if (FORM_URL) {
-      iframe.src = FORM_URL;
-      extLink.href = FORM_URL.replace("?embedded=true", "");
-      extLink.target = "_blank";
-    } else {
-      iframe.srcdoc = `
-        <body style="margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh;background:#0b1220;color:#cbd5e1;font-family:system-ui,sans-serif;text-align:center;padding:24px;">
-          <div>
-            <h2 style="color:#f8fafc;margin:0 0 10px;">Google Form Embed Ready</h2>
-            <p style="max-width:460px;margin:0 auto;line-height:1.6;">
-              Set <code style="color:#38bdf8;">FORM_URL</code> in <code style="color:#38bdf8;">index.html</code> to your published Google Form embed URL so the form loads directly here.
-            </p>
-          </div>
-        </body>
-      `;
-    }
 
     setLanguage("hi");
   </script>
